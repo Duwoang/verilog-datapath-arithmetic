@@ -1,0 +1,3 @@
+EXH_W8: 512 vectors, 0 mismatches
+ALL TESTS PASSED
+- 4.4.Parameterized_Combinational_Datapath/4.4.1.Leading_Count_Linear/4.4.1.Leading_Count_Linear_tb.sv:61: Verilog $finish

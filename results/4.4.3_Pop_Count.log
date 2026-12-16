@@ -1,0 +1,8 @@
+EXH_W10: 1024 vectors, 0 mismatches
+========================================
+ALL TESTS PASSED
+WIDTH    = 1024
+LUT_BITS = 8
+TESTS    = 1000 random + directed
+========================================
+- 4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count_tb.sv:151: Verilog $finish

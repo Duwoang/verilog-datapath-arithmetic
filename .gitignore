@@ -1,0 +1,51 @@
+# ==============================================================================
+# Quartus Prime / Altera Build & Database Artifacts
+# ==============================================================================
+db/
+incremental_db/
+output_files/
+greybox_tmp/
+hc_output/
+*.qws
+*.bak
+*.rpt
+*.summary
+*.smsg
+*.pin
+*.done
+*.jdi
+*.sof
+*.pof
+*.sld
+*.sopcinfo
+*.qdf
+*_description.txt
+c5_pin_model_dump.txt
+*_nativelink_simulation.rpt
+
+# ==============================================================================
+# ModelSim / QuestaSim / Icarus Verilog Simulation Artifacts
+# ==============================================================================
+simulation/
+work/
+verify_work/
+*.wlf
+*.vcd
+*.vvp
+*.lxt
+*.lxt2
+transcript
+modelsim.ini
+vsim.wlf
+wlft*
+
+# ==============================================================================
+# Archives, OS & Editor Files
+# ==============================================================================
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.swp
+*~

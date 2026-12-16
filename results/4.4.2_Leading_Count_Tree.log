@@ -1,0 +1,3 @@
+EXH_W8_W10: 2560 vectors, 0 mismatches
+ALL TESTS PASSED
+- 4.4.Parameterized_Combinational_Datapath/4.4.2.Leading_Count_Tree/4.4.2.Leading_Count_Tree_tb.sv:116: Verilog $finish
