@@ -7,29 +7,38 @@ RESULTS   := results
 
 all: regress
 
+LINT_SRCS := \
+	4.1.Adder_Subtractor/4.1.1.Ripple_Carry_Adder/4.1.1.Ripple_Carry_Adder.v \
+	4.1.Adder_Subtractor/4.1.2.Carry_Look_Ahead_Adder/4.1.2.Carry_Look_Ahead_Adder.v \
+	4.1.Adder_Subtractor/4.1.3.Brent_Kung_Adder/4.1.3.Brent_Kung_Adder.sv \
+	4.1.Adder_Subtractor/4.1.4.Kogge_Stone_Adder/4.1.4.Kogge_Stone_Adder.sv \
+	4.1.Adder_Subtractor/4.1.5.Carry_Save_Adder/4.1.5.Carry_Save_Adder.v \
+	4.2.Multiplier/4.2.1.Sequential_Shift_Add/4.2.1.Sequential_Shift_Add.v \
+	4.2.Multiplier/4.2.2.Sequential_Booth_Radix_2/4.2.2.Sequential_Booth_Radix_2.v \
+	4.2.Multiplier/4.2.3.Sequential_Booth_Radix_4/4.2.3.Sequential_Booth_Radix_4.v \
+	4.2.Multiplier/4.2.4.Parallel_Array/4.2.4.Parallel_Array.v \
+	4.2.Multiplier/4.2.5.Parallel_Radix_4_Dadda/4.2.5.Parallel_Radix_4_Dadda.v \
+	4.2.Multiplier/4.2.6.Parallel_Vedic/4.2.6.Parallel_Vedic.v \
+	4.3.Divider/4.3.1.Restoring_Divider/4.3.1.Restoring_Divider.v \
+	4.3.Divider/4.3.2.Non_Restoring_Divider/4.3.2.Non_Restoring_Divider.v \
+	4.3.Divider/4.3.3.SRT_Radix_2_Divider/4.3.3.SRT_Radix_2_Divider.v \
+	4.3.Divider/4.3.4.SRT_Radix_4_Divider/4.3.4.SRT_Radix_4_Divider.v \
+	4.4.Parameterized_Combinational_Datapath/4.4.1.Leading_Count_Linear/4.4.1.Leading_Count_Linear.sv \
+	4.4.Parameterized_Combinational_Datapath/4.4.2.Leading_Count_Tree/4.4.2.Leading_Count_Tree.sv \
+	4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv
+
 lint:
 	@mkdir -p $(RESULTS)
 	@echo "=== Verilator Lint (-Wall) ===" > $(RESULTS)/lint.log
 	@$(VERILATOR) --version >> $(RESULTS)/lint.log
-	@$(VERILATOR) $(LINTFLAGS) 4.1.Adder_Subtractor/4.1.1.Ripple_Carry_Adder/4.1.1.Ripple_Carry_Adder.v >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.1.Adder_Subtractor/4.1.2.Carry_Look_Ahead_Adder/4.1.2.Carry_Look_Ahead_Adder.v >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.1.Adder_Subtractor/4.1.3.Brent_Kung_Adder/4.1.3.Brent_Kung_Adder.sv >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.1.Adder_Subtractor/4.1.4.Kogge_Stone_Adder/4.1.4.Kogge_Stone_Adder.sv >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.1.Adder_Subtractor/4.1.5.Carry_Save_Adder/4.1.5.Carry_Save_Adder.v >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.2.Multiplier/4.2.1.Sequential_Shift_Add/4.2.1.Sequential_Shift_Add.v >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.2.Multiplier/4.2.2.Sequential_Booth_Radix_2/4.2.2.Sequential_Booth_Radix_2.v >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.2.Multiplier/4.2.3.Sequential_Booth_Radix_4/4.2.3.Sequential_Booth_Radix_4.v >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.2.Multiplier/4.2.4.Parallel_Array/4.2.4.Parallel_Array.v >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.2.Multiplier/4.2.5.Parallel_Radix_4_Dadda/4.2.5.Parallel_Radix_4_Dadda.v >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.2.Multiplier/4.2.6.Parallel_Vedic/4.2.6.Parallel_Vedic.v >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.3.Divider/4.3.1.Restoring_Divider/4.3.1.Restoring_Divider.v >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.3.Divider/4.3.2.Non_Restoring_Divider/4.3.2.Non_Restoring_Divider.v >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.3.Divider/4.3.3.SRT_Radix_2_Divider/4.3.3.SRT_Radix_2_Divider.v >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.3.Divider/4.3.4.SRT_Radix_4_Divider/4.3.4.SRT_Radix_4_Divider.v >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.4.Parameterized_Combinational_Datapath/4.4.1.Leading_Count_Linear/4.4.1.Leading_Count_Linear.sv >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.4.Parameterized_Combinational_Datapath/4.4.2.Leading_Count_Tree/4.4.2.Leading_Count_Tree.sv >> $(RESULTS)/lint.log 2>&1
-	@$(VERILATOR) $(LINTFLAGS) 4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv >> $(RESULTS)/lint.log 2>&1
-	@echo "=== Lint Result: 0 warnings, 0 errors (18/18 RTL modules clean) ===" | tee -a $(RESULTS)/lint.log
+	@rc=0; \
+	for f in $(LINT_SRCS); do \
+		$(VERILATOR) $(LINTFLAGS) "$$f" >> $(RESULTS)/lint.log 2>&1 || rc=$$?; \
+	done; \
+	warn_cnt=$$(grep -c "^%Warning" $(RESULTS)/lint.log || true); \
+	err_cnt=$$(grep -c "^%Error" $(RESULTS)/lint.log || true); \
+	echo "=== Lint Result: $$warn_cnt warnings, $$err_cnt errors (18 RTL files, verilator exit status=$$rc) ===" | tee -a $(RESULTS)/lint.log; \
+	if [ $$rc -ne 0 ] || [ $$warn_cnt -ne 0 ] || [ $$err_cnt -ne 0 ]; then exit 1; fi
 
 define RUN_VERILATOR
 	@mkdir -p $(RESULTS) /tmp/vobj_$(1)

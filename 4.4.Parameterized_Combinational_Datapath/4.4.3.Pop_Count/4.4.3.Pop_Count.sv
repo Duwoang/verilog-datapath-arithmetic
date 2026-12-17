@@ -1,4 +1,4 @@
-module popcount_lut #(  
+module popcount_lut #(
     parameter int LUT_BITS = 8, //>=1
     parameter int OUT_W    = (LUT_BITS <= 1) ? 1 : $clog2(LUT_BITS + 1)
 )(
@@ -28,7 +28,7 @@ module csa_3to2 #(
 endmodule
 
 module csa_reduce_tree #(
-    parameter int N     = 1,    //>=1, số operand cần reduce
+    parameter int N     = 1,    // >= 1, number of operands to reduce
     parameter int WIDTH = 8
 )(
     input  logic [WIDTH-1:0] in_data [0:N-1],
@@ -49,11 +49,11 @@ module csa_reduce_tree #(
             end
         end
         else begin : REDUCE                 // Recursive case: N >= 3
-            localparam int NEXT_N = 2 * (N / 3) + (N % 3);  //// Số operand sau 1 tầng: 2 * floor(N/3) + remainder
+            localparam int NEXT_N = 2 * (N / 3) + (N % 3);  // operands after one level: 2*floor(N/3) + N%3
             logic [WIDTH-1:0] next_data [0:NEXT_N-1];
 
             genvar g;
-            for (g = 0; g < N / 3; g++) begin : CSA_GROUP   
+            for (g = 0; g < N / 3; g++) begin : CSA_GROUP
                 logic [WIDTH-1:0] local_sum, local_carry;
 
                 csa_3to2 #(
@@ -70,10 +70,10 @@ module csa_reduce_tree #(
                 assign next_data[2*g + 1] = local_carry;
             end
 
-            if ((N % 3) == 1) begin : REM_1             // Operand dư nếu N % 3 != 0
+            if ((N % 3) == 1) begin : REM_1             // leftover operand(s) when N % 3 != 0
                 assign next_data[NEXT_N-1] = in_data[N-1];
             end
-            else if ((N % 3) == 2) begin : REM_2        // Operand dư nếu N % 3 != 0
+            else if ((N % 3) == 2) begin : REM_2        // leftover operand(s) when N % 3 != 0
                 assign next_data[NEXT_N-2] = in_data[N-2];
                 assign next_data[NEXT_N-1] = in_data[N-1];
             end
@@ -100,7 +100,7 @@ module brent_kung_adder #(
     output logic             cout
 );
 
-    // Pad lên power-of-2 để dùng Brent-Kung chuẩn
+    // Pad to a power of 2 for the standard Brent-Kung adder
     localparam int LEVELS = (WIDTH <= 1) ? 0 : $clog2(WIDTH);
     localparam int PAD_W = (WIDTH <= 1) ? 1 : (1 << LEVELS);
 
@@ -135,7 +135,7 @@ module brent_kung_adder #(
         genvar l_up;
         for (l_up = 0; l_up < LEVELS; l_up++) begin : UP      // UP-SWEEP
             localparam int DIST = 1 << l_up;
-            genvar i_up; 
+            genvar i_up;
             for (i_up = 0; i_up < PAD_W; i_up++) begin : NODE
                 if ((i_up >= DIST) && (((i_up + 1) % (2 * DIST)) == 0)) begin : COMBINE
                     assign G[l_up+1][i_up] = G[l_up][i_up] | (P[l_up][i_up] & G[l_up][i_up-DIST]);

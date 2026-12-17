@@ -51,7 +51,7 @@ module rca_addsub #(
     //================================================
 
     wire [WIDTH+1:0] b_eff;
-    assign b_eff = b_ext ^ {(WIDTH+2){ctrl}};   //Lặp ctrl (width+2) lần
+    assign b_eff = b_ext ^ {(WIDTH+2){ctrl}};   // invert B for subtraction (ctrl replicated WIDTH+2 times)
 
     //================================================
     // 3. RIPPLE CARRY
@@ -73,10 +73,10 @@ module rca_addsub #(
     endgenerate
 
     //================================================
-    // 4. FLAGS (giới hạn vùng sử dụng)
+    // 4. FLAGS (each valid only in the mode noted)
     //================================================
 
-    // Valid for UNSIGNED + UNSIGNED 
+    // Valid for UNSIGNED + UNSIGNED
     assign cout = carry[WIDTH];
 
     // Valid for UNSIGNED - UNSIGNED

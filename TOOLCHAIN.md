@@ -7,8 +7,14 @@
   - Simulation flags: `--binary --timing --assert -Wno-TIMESCALEMOD -Wno-DECLFILENAME -Wno-UNOPTFLAT`
   - Note: `--assert` ensures SystemVerilog immediate `assert` statements are never silently ignored (in addition, all testbenches use explicit `if (...) $fatal(1, ...)` checks).
   - Lint flags: `--lint-only -Wall -Wno-DECLFILENAME -Wno-UNOPTFLAT`
-- **Secondary Simulator:** Icarus Verilog `12` (`./scripts/run_all.sh`)
+- **Secondary Simulator:** Icarus Verilog `12` (`bash scripts/run_all.sh`)
   - Flags: `-g2012 -Wall` (plus `-pRECURSIVE_MOD_LIMIT=20` for `4.4.3.Pop_Count.sv`)
+  - Runtime: about 7 minutes (the exhaustive `W=10` prefix-adder sweeps dominate); `make regress` takes about 2 minutes.
+- **FPGA Synthesis & Timing (Windows host):** Intel Quartus Prime `18.1.0 Build 625 09/12/2018 SJ Lite Edition` (`C:\intelFPGA_lite\18.1\quartus\bin64\quartus_sh.exe`)
+  - Target device: Cyclone V `5CSXFC6D6F31C6` (DE10-Standard)
+  - Synthesis batch (`syn/quartus/work/`): `quartus_sh -t ..\run_map.tcl` (`VERILOG_INPUT_VERSION SYSTEMVERILOG_2005`)
+  - Adder `Fmax` (`syn/quartus/work/`): `quartus_sh -t ..\run_fmax.tcl` (`execute_flow -compile` with `wrap_adder.sv` and `wrap.sdc`)
+- **Diagrams:** Python 3 (standard library only), `docs/diagrams_src/` regenerates all SVGs and checks that no line touches a block or label.
 
 ## Lint Waivers & Intentional Differences from P1
 

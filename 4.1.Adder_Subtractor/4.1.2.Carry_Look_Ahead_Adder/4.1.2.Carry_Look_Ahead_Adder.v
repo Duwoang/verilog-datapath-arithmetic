@@ -39,23 +39,23 @@ module cla_addsub #(
     wire [WIDTH+2:0] C;
     assign C[0] = ctrl;
 
-    genvar i, j;    // i = carry đang cần tính: C[i], j = đi tìm các G[j] có thể tạo C[i]
+    genvar i, j;    // i: carry being computed C[i]; j: bit whose G[j] may produce C[i]
     generate
-        for (i = 1; i <= WIDTH+2; i = i + 1) begin : CG  
+        for (i = 1; i <= WIDTH+2; i = i + 1) begin : CG
         wire [WIDTH+2:0] T;
-        assign T[0] = (&P[i-1:0]) & ctrl;       
+        assign T[0] = (&P[i-1:0]) & ctrl;
         for (j = 0; j < WIDTH+2; j = j + 1) begin : TG
             if (j == i-1) begin : GEN_EDGE
-                assign T[j+1] = G[j];   // Bit ngay trước i tự tạo carry
+                assign T[j+1] = G[j];   // bit i-1 generates directly
             end
             else if (j < i-1) begin : GEN_PROP
-                assign T[j+1] = G[j] & (&P[i-1:j+1]);    // G[j] tạo carry và carry phải được truyền qua các bit P[j+1] ... P[i-1]
+                assign T[j+1] = G[j] & (&P[i-1:j+1]);    // G[j] generates and P[j+1..i-1] all propagate
             end
             else begin : GEN_ZERO
-                assign T[j+1] = 1'b0;   // G[j] nằm phía trên C[i] nên không thể tạo C[i]
+                assign T[j+1] = 1'b0;   // bit j is at or above i: cannot affect C[i]
             end
         end
-        assign C[i] = |T;      // tổng tất cả trg hợp tạo carry, mục đích cuối là tìm carry
+        assign C[i] = |T;      // C[i] = OR of all generate/propagate terms (flat lookahead)
         end
     endgenerate
 

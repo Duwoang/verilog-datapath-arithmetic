@@ -57,8 +57,9 @@ module tb_srt_radix4_divider;
                              id, ea, eb, $signed(quotient), $signed(remainder), exp_q, exp_r);
                     errors = errors + 1;
                 end else begin
+                    // print the mathematical values (quotient/remainder bits match them)
                     $display("PASS [Case %0d]: %0d / %0d -> q=%0d r=%0d",
-                             id, ea, eb, $signed(quotient), $signed(remainder));
+                             id, ea, eb, exp_q, exp_r);
                 end
             end
         end

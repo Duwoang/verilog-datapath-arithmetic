@@ -4,7 +4,7 @@ PASS [Case 3]: -53 / 8 -> q=-6 r=-5
 PASS [Case 4]: -53 / -8 -> q=6 r=-5
 PASS [Case 5]: 53 / -8 -> q=-6 r=5
 PASS [Case 6]: div_by_zero asserted
-PASS [Case 7]: 171 / 1 -> q=-85 r=0
+PASS [Case 7]: 171 / 1 -> q=171 r=0
 EXH_W8: 261120 vectors, 0 mismatches
 ALL TESTS PASSED
-- 4.3.Divider/4.3.4.SRT_Radix_4_Divider/4.3.4.SRT_Radix_4_Divider_tb.v:120: Verilog $finish
+- 4.3.Divider/4.3.4.SRT_Radix_4_Divider/4.3.4.SRT_Radix_4_Divider_tb.v:121: Verilog $finish

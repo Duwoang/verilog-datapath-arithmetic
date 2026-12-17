@@ -28,6 +28,10 @@ run_mutant() {
     local mut_rtl="$TMP_DIR/$(basename "$rtl")"
     local obj_dir="$TMP_DIR/obj_${name}"
     sed "$sed_expr" "$ROOT_DIR/$rtl" > "$mut_rtl"
+    if cmp -s "$ROOT_DIR/$rtl" "$mut_rtl"; then
+        echo "[ERROR]   $name (sed pattern did not match; mutant not applied)" | tee -a "$LOG_FILE"
+        return 1
+    fi
 
     if verilator $VFLAGS --Mdir "$obj_dir" --top-module "$top" "$mut_rtl" "$ROOT_DIR/$tb" > "$TMP_DIR/${name}_build.log" 2>&1; then
         if "$obj_dir/V${top}" > "$TMP_DIR/${name}_sim.log" 2>&1 && grep -q "ALL TESTS PASSED" "$TMP_DIR/${name}_sim.log"; then
@@ -43,12 +47,18 @@ run_mutant() {
     fi
 }
 
-# 1 mutant per group (4.1 - 4.4)
+# At least 1 mutant per group (4.1 - 4.4); 4.1.5 re-injects the fixed cout bug
 run_mutant "4.1.3_BKA_prefix_invert" \
     "tb_bka_addsub" \
     "4.1.Adder_Subtractor/4.1.3.Brent_Kung_Adder/4.1.3.Brent_Kung_Adder.sv" \
     "4.1.Adder_Subtractor/4.1.3.Brent_Kung_Adder/4.1.3.Brent_Kung_Adder_tb.sv" \
     's/carry\[i+1\] = G\[FINAL\]\[i\] | (P\[FINAL\]\[i\] & ctrl);/carry[i+1] = G[FINAL][i] \& (P[FINAL][i] | ctrl);/'
+
+run_mutant "4.1.5_CSA_cout_single_bit" \
+    "tb_csa_addsub" \
+    "4.1.Adder_Subtractor/4.1.5.Carry_Save_Adder/4.1.5.Carry_Save_Adder.v" \
+    "4.1.Adder_Subtractor/4.1.5.Carry_Save_Adder/4.1.5.Carry_Save_Adder_tb.v" \
+    's/(|result\[WIDTH+1:WIDTH\])/result[WIDTH]/'
 
 run_mutant "4.2.2_Booth_R2_sub_flip" \
     "tb_booth_radix2" \

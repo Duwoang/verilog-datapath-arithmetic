@@ -1,6 +1,10 @@
 # Project Verification Status
 
-> Verified with **Verilator 5.020** (`--assert`) via `make lint && make regress`: **18 / 18 PASS**, **0 lint warnings**, **4 / 4 mutants caught** ([results/lint.log](results/lint.log), [results/summary.log](results/summary.log), [results/mutation_check.log](results/mutation_check.log)).
+> Verified with **Verilator 5.020** (`--assert`) via `make lint && make regress`: **18 / 18 PASS**, **0 lint warnings**, **5 / 5 mutants caught** ([results/lint.log](results/lint.log), [results/summary.log](results/summary.log), [results/mutation_check.log](results/mutation_check.log)).
+>
+> Also re-run with **Icarus Verilog 12** (`bash scripts/run_all.sh`): **18 / 18 PASS**.
+>
+> Quartus 18.1 Analysis & Synthesis (Cyclone V `5CSXFC6D6F31C6`): **18 / 18 PASS**, `0` latches, `0` Critical Warnings; adder `Fmax` and the carry-chain reference: [results/quartus_map_summary.md](results/quartus_map_summary.md).
 
 | ID | Module | Status | Evidence Log |
 | :--- | :--- | :--- | :--- |

@@ -1,62 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 490" width="1030" height="490" font-family="Segoe UI, Arial, sans-serif">
-  <rect width="1030" height="490" fill="#ffffff"/>
-  <text x="515" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Verilator-Traced Sequential Timing (WIDTH = 8): start -&gt; done</text>
-  <text x="515" y="48" text-anchor="middle" font-size="11.5" fill="#475569">Traced with docs/diagrams_src/trace_seq.sv in Verilator 5.020 (a=171, b=3). C0 = start capture edge; latency includes C0 and done edge.</text>
-  <line x1="255" y1="68" x2="255" y2="462" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="255" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C0</text>
-  <line x1="317" y1="68" x2="317" y2="462" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="317" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C1</text>
-  <line x1="379" y1="68" x2="379" y2="462" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="379" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C2</text>
-  <line x1="441" y1="68" x2="441" y2="462" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="441" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C3</text>
-  <line x1="503" y1="68" x2="503" y2="462" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="503" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C4</text>
-  <line x1="565" y1="68" x2="565" y2="462" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="565" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C5</text>
-  <line x1="627" y1="68" x2="627" y2="462" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="627" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C6</text>
-  <line x1="689" y1="68" x2="689" y2="462" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="689" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C7</text>
-  <line x1="751" y1="68" x2="751" y2="462" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="751" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C8</text>
-  <line x1="813" y1="68" x2="813" y2="462" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="813" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C9</text>
-  <line x1="875" y1="68" x2="875" y2="462" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="875" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C10</text>
-  <line x1="937" y1="68" x2="937" y2="462" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-  <text x="937" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">C11</text>
-  <text x="20" y="96" font-size="12" font-weight="700" fill="#0f172a">clk</text>
-  <path d="M230,102 L255,102 L255,82 L286,82 L286,102 L317,102 L317,82 L348,82 L348,102 L379,102 L379,82 L410,82 L410,102 L441,102 L441,82 L472,82 L472,102 L503,102 L503,82 L534,82 L534,102 L565,102 L565,82 L596,82 L596,102 L627,102 L627,82 L658,82 L658,102 L689,102 L689,82 L720,82 L720,102 L751,102 L751,82 L782,82 L782,102 L813,102 L813,82 L844,82 L844,102 L875,102 L875,82 L906,82 L906,102 L937,102 L937,82 L968,82 L968,102" fill="none" stroke="#334155" stroke-width="1.7"/>
-  <text x="20" y="135" font-size="12" font-weight="700" fill="#1e40af">start</text>
-  <path d="M230,140 L240,140 L240,120 L302,120 L302,140 L967,140" fill="none" stroke="#2563eb" stroke-width="2"/>
-  <text x="20" y="174" font-size="11.5" font-weight="600" fill="#0f172a">booth_radix4 (W/2+2 = 6)</text>
-  <path d="M230,178 L565,178 L565,160 L967,160" fill="none" stroke="#0f766e" stroke-width="2"/>
-  <circle cx="565" cy="160" r="3.5" fill="#0f766e"/>
-  <text x="573" y="157" font-size="10" font-weight="700" fill="#0f766e">C5</text>
-  <text x="20" y="215" font-size="11.5" font-weight="600" fill="#0f172a">srt_radix4_divider (W/2+2 = 6)</text>
-  <path d="M230,219 L565,219 L565,201 L967,201" fill="none" stroke="#0f766e" stroke-width="2"/>
-  <circle cx="565" cy="201" r="3.5" fill="#0f766e"/>
-  <text x="573" y="198" font-size="10" font-weight="700" fill="#0f766e">C5</text>
-  <text x="20" y="256" font-size="11.5" font-weight="600" fill="#0f172a">shift_add_multiplier (W+1 = 9)</text>
-  <path d="M230,260 L751,260 L751,242 L967,242" fill="none" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="751" cy="242" r="3.5" fill="#2563eb"/>
-  <text x="759" y="239" font-size="10" font-weight="700" fill="#2563eb">C8</text>
-  <text x="20" y="297" font-size="11.5" font-weight="600" fill="#0f172a">restoring_divider (W+1 = 9)</text>
-  <path d="M230,301 L751,301 L751,283 L967,283" fill="none" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="751" cy="283" r="3.5" fill="#2563eb"/>
-  <text x="759" y="280" font-size="10" font-weight="700" fill="#2563eb">C8</text>
-  <text x="20" y="338" font-size="11.5" font-weight="600" fill="#0f172a">non_restoring_divider (W+1 = 9)</text>
-  <path d="M230,342 L751,342 L751,324 L967,324" fill="none" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="751" cy="324" r="3.5" fill="#2563eb"/>
-  <text x="759" y="321" font-size="10" font-weight="700" fill="#2563eb">C8</text>
-  <text x="20" y="379" font-size="11.5" font-weight="600" fill="#0f172a">srt_radix2_divider (W+1 = 9)</text>
-  <path d="M230,383 L751,383 L751,365 L967,365" fill="none" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="751" cy="365" r="3.5" fill="#2563eb"/>
-  <text x="759" y="362" font-size="10" font-weight="700" fill="#2563eb">C8</text>
-  <text x="20" y="420" font-size="11.5" font-weight="600" fill="#0f172a">booth_radix2 (W+2 = 10)</text>
-  <path d="M230,424 L813,424 L813,406 L967,406" fill="none" stroke="#b91c1c" stroke-width="2"/>
-  <circle cx="813" cy="406" r="3.5" fill="#b91c1c"/>
-  <text x="821" y="403" font-size="10" font-weight="700" fill="#b91c1c">C9</text>
-  <text x="515" y="480" text-anchor="middle" font-size="11" fill="#475569">done remains asserted until the next start pulse; asserting start mid-operation restarts immediately.</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>
+<rect width="1000" height="470" fill="#ffffff"/>
+<text x="30.0" y="30.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1a1a1a" text-anchor="start" xml:space="preserve">start → done latency, W = 8 (measured with Verilator)</text>
+<text x="275.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">C0</text>
+<polyline points="275.0,68.0 275.0,378.0" fill="none" stroke="#e3e3e3" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="325.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">C1</text>
+<polyline points="325.0,68.0 325.0,378.0" fill="none" stroke="#e3e3e3" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="375.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">C2</text>
+<polyline points="375.0,68.0 375.0,378.0" fill="none" stroke="#e3e3e3" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="425.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">C3</text>
+<polyline points="425.0,68.0 425.0,378.0" fill="none" stroke="#e3e3e3" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="475.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">C4</text>
+<polyline points="475.0,68.0 475.0,378.0" fill="none" stroke="#e3e3e3" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="525.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">C5</text>
+<polyline points="525.0,68.0 525.0,378.0" fill="none" stroke="#e3e3e3" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="575.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">C6</text>
+<polyline points="575.0,68.0 575.0,378.0" fill="none" stroke="#e3e3e3" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="625.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">C7</text>
+<polyline points="625.0,68.0 625.0,378.0" fill="none" stroke="#e3e3e3" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="675.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">C8</text>
+<polyline points="675.0,68.0 675.0,378.0" fill="none" stroke="#e3e3e3" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="725.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">C9</text>
+<polyline points="725.0,68.0 725.0,378.0" fill="none" stroke="#e3e3e3" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="775.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">C10</text>
+<polyline points="775.0,68.0 775.0,378.0" fill="none" stroke="#e3e3e3" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="825.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">C11</text>
+<polyline points="825.0,68.0 825.0,378.0" fill="none" stroke="#e3e3e3" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="30.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">clk</text>
+<polyline points="230.0,70.0 250.0,70.0 250.0,86.0 275.0,86.0 275.0,70.0 300.0,70.0 300.0,86.0 325.0,86.0 325.0,70.0 350.0,70.0 350.0,86.0 375.0,86.0 375.0,70.0 400.0,70.0 400.0,86.0 425.0,86.0 425.0,70.0 450.0,70.0 450.0,86.0 475.0,86.0 475.0,70.0 500.0,70.0 500.0,86.0 525.0,86.0 525.0,70.0 550.0,70.0 550.0,86.0 575.0,86.0 575.0,70.0 600.0,70.0 600.0,86.0 625.0,86.0 625.0,70.0 650.0,70.0 650.0,86.0 675.0,86.0 675.0,70.0 700.0,70.0 700.0,86.0 725.0,86.0 725.0,70.0 750.0,70.0 750.0,86.0 775.0,86.0 775.0,70.0 800.0,70.0 800.0,86.0 825.0,86.0 825.0,70.0 850.0,70.0 850.0,86.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
+<text x="30.0" y="116.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">start</text>
+<polyline points="230.0,120.0 250.0,120.0 250.0,104.0 300.0,104.0 300.0,120.0 830.0,120.0" fill="none" stroke="#1f5fa8" stroke-width="1.3"/>
+<text x="30.0" y="150.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">done  booth_radix4</text>
+<polyline points="230.0,154.0 525.0,154.0 525.0,138.0 830.0,138.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
+<text x="838.0" y="150.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">6 cycles (W/2+2)</text>
+<text x="30.0" y="184.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">done  srt_radix4_divider</text>
+<polyline points="230.0,188.0 525.0,188.0 525.0,172.0 830.0,172.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
+<text x="838.0" y="184.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">6 cycles (W/2+2)</text>
+<text x="30.0" y="218.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">done  shift_add_multiplier</text>
+<polyline points="230.0,222.0 675.0,222.0 675.0,206.0 830.0,206.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
+<text x="838.0" y="218.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">9 cycles (W+1)</text>
+<text x="30.0" y="252.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">done  restoring_divider</text>
+<polyline points="230.0,256.0 675.0,256.0 675.0,240.0 830.0,240.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
+<text x="838.0" y="252.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">9 cycles (W+1)</text>
+<text x="30.0" y="286.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">done  non_restoring_divider</text>
+<polyline points="230.0,290.0 675.0,290.0 675.0,274.0 830.0,274.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
+<text x="838.0" y="286.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">9 cycles (W+1)</text>
+<text x="30.0" y="320.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">done  srt_radix2_divider</text>
+<polyline points="230.0,324.0 675.0,324.0 675.0,308.0 830.0,308.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
+<text x="838.0" y="320.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">9 cycles (W+1)</text>
+<text x="30.0" y="354.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">done  booth_radix2</text>
+<polyline points="230.0,358.0 725.0,358.0 725.0,342.0 830.0,342.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
+<text x="838.0" y="354.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">10 cycles (W+2)</text>
+<text x="30.0" y="394.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">C0 = clock edge that captures start. Latency counts C0 through the edge where done rises.</text>
+<text x="30.0" y="415.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">done stays high until the next start; a start during an operation restarts it.</text>
+<text x="30.0" y="436.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">Source: docs/diagrams_src/trace_seq.sv (a = 171, b = 3, unsigned), regenerated by this script.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmM2IwZjc3Mi0yYWMyLTQyYjQtYTI4OS01MzFmYTNiZjE2OWIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIAgvBPL90ufHForWL4fMTsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4ZjUyZDAzNC0xZTJhLTRmZGYtODdlMi0zYjEzNTk5ZjlkNWRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoZcm7kZKVw594LQ4VHCnimgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggc2tbjkBouGG/yiA+eKJlfdV9bDYac+pZ3OMvzFqKTeOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKa4i9kTxHVmCMu4RR7/9cIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOrPtVUkiCAJVJ6gWrdsvdB5kFmKW3CFTNDDuTvhcfyHZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSUzZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmYzYjBmNzcyLTJhYzItNDJiNC1hMjg5LTUzMWZhM2JmMTY5Yi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjM5Mzk0NDZlLTYzMmEtNGVmMC1hZGE5LTAzNjQ1NzZhNDU5N3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBza1uOQGi4Yb/KID54omV91X1sNhpz6lnc4y/MWopN46JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggsGU26gsy8L6Of0d/bwpKWC55dMjToLCw9hpuUHhpW9CiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggFblGmB/byB3xbZh2PjeoBjeaUnCswqil7JtPoaN05AF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHsdi6XWRenpN5c+AIJwf0OSh3hHWC3ZBuCvHu842HdHOLU3mWRlbcqjUXVI8xExRQM4LTywe5NN77tbssaUecs=</c2pa:manifest></metadata></svg>

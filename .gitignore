@@ -28,6 +28,7 @@ c5_pin_model_dump.txt
 # ==============================================================================
 simulation/
 work/
+syn/quartus/work/
 verify_work/
 *.wlf
 *.vcd
@@ -49,3 +50,6 @@ desktop.ini
 .vscode/
 *.swp
 *~
+
+# Python
+__pycache__/

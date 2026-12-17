@@ -1,7 +1,8 @@
 === Mutation Verification Check (Verilator) ===
 Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
 [CAUGHT]  4.1.3_BKA_prefix_invert (mutant failed as expected)
+[CAUGHT]  4.1.5_CSA_cout_single_bit (mutant failed as expected)
 [CAUGHT]  4.2.2_Booth_R2_sub_flip (mutant failed as expected)
 [CAUGHT]  4.3.1_Restoring_sign_flip (mutant failed as expected)
 [CAUGHT]  4.4.2_LZC_Tree_zero_clamp (mutant failed as expected)
-=== Mutation Summary: CAUGHT=4/4 ===
+=== Mutation Summary: CAUGHT=5/5 ===

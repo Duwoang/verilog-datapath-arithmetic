@@ -1,146 +1,106 @@
 #!/usr/bin/env python3
-"""Generate an exact 8-bit Brent-Kung vs Kogge-Stone prefix-graph SVG
-directly from the Verilog generate conditions in 4.1.3 and 4.1.4.
+"""Brent-Kung vs Kogge-Stone prefix graphs (W = 8).
+
+The black-cell positions are computed with the same generate conditions as
+4.1.3.Brent_Kung_Adder.sv and 4.1.4.Kogge_Stone_Adder.sv, so the figure
+always matches the RTL.
 """
 from pathlib import Path
 
-OUT_PATH = Path(__file__).resolve().parents[1] / "diagrams" / "bka_vs_ksa_w8.svg"
+from svgkit import Fig, INK, GREY
+
+OUT = Path(__file__).resolve().parents[1] / "diagrams" / "bka_vs_ksa_w8.svg"
 W = 8
+WIRE = "#9a9a9a"
 
 
-def bka_cells(width: int):
-    """Exact Black Cell set matching 4.1.3.Brent_Kung_Adder.sv."""
-    levels = (width - 1).bit_length()  # $clog2(8) = 3
-    cells = []  # list of (stage_idx, target_i, src_j)
-    # Up-sweep: s = 0..levels-1
-    for s in range(levels):
-        dist = 1 << s
+def clog2(n):
+    return (n - 1).bit_length()
+
+
+def bka_cells(width):
+    """(level, i, j): G/P[i] combined with G/P[j] at that level (4.1.3 rules)."""
+    lv = clog2(width)
+    cells = []
+    for s in range(lv):                       # up-sweep
         for i in range(width):
             if (i + 1) % (1 << (s + 1)) == 0:
-                cells.append((s, i, i - dist))
-    # Down-sweep: d = 0..levels-2
-    for d in range(levels - 1):
-        dist = 1 << (levels - 2 - d)
-        stage = levels + d
+                cells.append((s, i, i - (1 << s)))
+    for d in range(lv - 1):                   # down-sweep
+        dist = 1 << (lv - 2 - d)
         for j in range(width):
-            if (j >= 3 * dist - 1) and (((j + 1) % (2 * dist)) == dist):
-                cells.append((stage, j, j - dist))
-    return cells, 2 * levels - 1  # 5 stages
+            if j >= 3 * dist - 1 and (j + 1) % (2 * dist) == dist:
+                cells.append((lv + d, j, j - dist))
+    return cells, 2 * lv - 1
 
 
-def ksa_cells(width: int):
-    """Exact Black Cell set matching 4.1.4.Kogge_Stone_Adder.sv."""
-    stages = (width - 1).bit_length()  # 3
-    cells = []
-    for s in range(stages):
-        dist = 1 << s
-        for i in range(width):
-            if i >= dist:
-                cells.append((s, i, i - dist))
-    return cells, stages
+def ksa_cells(width):
+    st = clog2(width)
+    cells = [(s, i, i - (1 << s)) for s in range(st) for i in range(width) if i >= (1 << s)]
+    return cells, st
 
 
-def col_x(x0: float, step: float, bit: int) -> float:
-    return x0 + (W - 1 - bit) * step
+def panel(f, x_left, title, cells, levels, level_names):
+    step = 46
+    cx = lambda bit: x_left + 92 + (W - 1 - bit) * step
+    y_bit, y_pg, y_l0, dy = 92, 116, 160, 42
+    n_rows = 5                                  # common height for both panels
+    y_c = y_l0 + n_rows * dy - 10
 
+    f.text(x_left + 92 + (W - 1) * step / 2, 60, title, size=14, weight="bold")
+    f.text(x_left + 70, y_bit + 4, "bit", size=11, anchor="end", color=GREY)
+    f.text(x_left + 70, y_pg + 4, "(p, g)", size=11, anchor="end", color=GREY)
+    for lvl in range(levels):
+        f.text(x_left + 70, y_l0 + lvl * dy + 4, level_names[lvl], size=11, anchor="end", color=GREY)
 
-def render_panel(title: str, subtitle: str, x_left: float, cells, n_stages: int, accent: str) -> str:
-    step = 51.0
-    x0 = x_left + 90.0  # bit 7 (leaves generous left margin for row labels)
-    y_in = 144.0
-    y_pg = 182.0
-    y_stage0 = 232.0
-    stage_dy = 46.0 if n_stages == 5 else 78.0
-    y_carry = 474.0
-    y_sum = 530.0
+    sq = 12
+    for bit in range(W):
+        x = cx(bit)
+        f.text(x, y_bit + 4, str(bit), size=12, weight="bold")
+        f.rect(x - sq / 2, y_pg - sq / 2, sq, sq, name=f"pg{bit}")
+        f.line([(x, y_pg + sq / 2), (x, y_c - 16)], color=WIRE, sw=1.0, name=f"wire{bit}")
+        f.text(x, y_c, f"c{bit + 1}", size=11, mono=True)
 
-    lines = []
-    lines.append(f'<rect x="{x_left}" y="72" width="510" height="546" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>')
-    lines.append(f'<text x="{x_left + 255}" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">{title}</text>')
-    lines.append(f'<text x="{x_left + 255}" y="113" text-anchor="middle" font-size="11" fill="#475569">{subtitle}</text>')
+    def src_y(level):
+        return y_pg + sq / 2 if level == 0 else y_l0 + (level - 1) * dy
 
-    # Row labels
-    lines.append(f'<g font-size="10.5" fill="#64748b" text-anchor="end">')
-    lines.append(f'  <text x="{x0 - 18}" y="{y_in + 4}">a_i, b_eff_i</text>')
-    lines.append(f'  <text x="{x0 - 18}" y="{y_pg + 4}">(p_i, g_i)</text>')
-    for s in range(n_stages):
-        ys = y_stage0 + s * stage_dy
-        lbl = f"Up {s}" if (n_stages == 5 and s < 3) else (f"Dn {s-3}" if n_stages == 5 else f"Stg {s}")
-        lines.append(f'  <text x="{x0 - 18}" y="{ys + 4}">{lbl}</text>')
-    lines.append(f'  <text x="{x0 - 18}" y="{y_carry + 4}">c_{{i+1}}</text>')
-    lines.append(f'  <text x="{x0 - 18}" y="{y_sum + 4}">s_i</text>')
-    lines.append('</g>')
+    for level, i, j in cells:
+        f.line([(cx(j), src_y(level)), (cx(i), y_l0 + level * dy)], color=INK, sw=1.3,
+               name=f"L{level}:{i}<-{j}")
+    have = {(level, i) for level, i, _ in cells}
+    for level, i, _ in cells:
+        f.dot(cx(i), y_l0 + level * dy, r=4.6)
+    for level, _, j in cells:                    # tap from a pass-through wire
+        if level > 0 and (level - 1, j) not in have:
+            f.dot(cx(j), src_y(level), r=2.6, fill=INK)
 
-    # Bit headers & vertical rails
-    for b in range(W):
-        xb = col_x(x0, step, b)
-        lines.append(f'<text x="{xb}" y="{y_in - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">{b}</text>')
-        lines.append(f'<line x1="{xb}" y1="{y_in + 4}" x2="{xb}" y2="{y_sum - 14}" stroke="#cbd5e1" stroke-width="1.3"/>')
-        # Pre-processing (p_i, g_i) square
-        lines.append(f'<rect x="{xb - 6}" y="{y_pg - 6}" width="12" height="12" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>')
-
-    # ctrl rail entering c0 -> s0, plus carry diamonds
-    x_ctrl = col_x(x0, step, 0) + 34.0
-    lines.append(f'<text x="{x_ctrl}" y="{y_carry - 14}" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">ctrl (c0)</text>')
-    lines.append(f'<line x1="{x_ctrl}" y1="{y_carry - 8}" x2="{x_ctrl}" y2="{y_carry}" stroke="#334155" stroke-width="1.3"/>')
-    lines.append(f'<line x1="{x_ctrl}" y1="{y_carry}" x2="{col_x(x0, step, 0) + 8}" y2="{y_sum - 11}" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"/>')
-
-    # Diagonal prefix wires + black cells
-    for (s, i, j) in cells:
-        y_prev = y_pg if s == 0 else (y_stage0 + (s - 1) * stage_dy)
-        y_cur = y_stage0 + s * stage_dy
-        xi = col_x(x0, step, i)
-        xj = col_x(x0, step, j)
-        lines.append(f'<line x1="{xj}" y1="{y_prev + 5}" x2="{xi}" y2="{y_cur}" stroke="{accent}" stroke-width="1.7"/>')
-
-    for (s, i, _) in cells:
-        y_cur = y_stage0 + s * stage_dy
-        xi = col_x(x0, step, i)
-        lines.append(f'<circle cx="{xi}" cy="{y_cur}" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>')
-
-    # Carry diamonds c[i+1] at col i, feeding s_{i+1} at col i+1 (and c[8] -> ext)
-    for i in range(W):
-        xi = col_x(x0, step, i)
-        lines.append(f'<polygon points="{xi},{y_carry-7} {xi+7},{y_carry} {xi},{y_carry+7} {xi-7},{y_carry}" fill="#94a3b8" stroke="#0f172a" stroke-width="1.1"/>')
-        if i < W - 1:
-            x_next = col_x(x0, step, i + 1)
-            lines.append(f'<line x1="{xi - 4}" y1="{y_carry + 4}" x2="{x_next + 8}" y2="{y_sum - 11}" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"/>')
-        else:
-            # c[8] -> extended result[9:8]
-            lines.append(f'<line x1="{xi}" y1="{y_carry + 7}" x2="{xi}" y2="{y_sum + 24}" stroke="#0f172a" stroke-width="1.3" marker-end="url(#arr)"/>')
-            lines.append(f'<rect x="{xi - 34}" y="{y_sum + 26}" width="88" height="20" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>')
-            lines.append(f'<text x="{xi + 10}" y="{y_sum + 40}" text-anchor="middle" font-size="10" font-weight="600" fill="#0f172a">c8 -&gt; result[9:8]</text>')
-
-    # Sum XOR circles / boxes
-    for i in range(W):
-        xi = col_x(x0, step, i)
-        lines.append(f'<rect x="{xi - 13}" y="{y_sum - 10}" width="26" height="20" rx="3" fill="#f8fafc" stroke="{accent}" stroke-width="1.2"/>')
-        lines.append(f'<text x="{xi}" y="{y_sum + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">s{i}</text>')
-
-    lines.append(f'<text x="{x_left + 255}" y="604" text-anchor="middle" font-size="10.5" fill="#475569">{len(cells)} Black Cells · {n_stages} Prefix Stages · s_i = p_i XOR c_i</text>')
-    return "\n".join(lines)
+    f.text(x_left + 92 + (W - 1) * step / 2, y_c + 30,
+           f"{len(cells)} black cells  ·  {levels} prefix levels", size=12, color=GREY)
+    return y_c
 
 
 def main():
-    b_cells, b_stages = bka_cells(W)
-    k_cells, k_stages = ksa_cells(W)
-    svg = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 636" width="1080" height="636" font-family="Segoe UI, Arial, sans-serif">',
-        '  <defs>',
-        '    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">',
-        '      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>',
-        '    </marker>',
-        '  </defs>',
-        '  <rect width="1080" height="636" fill="#ffffff"/>',
-        '  <text x="540" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">8-bit Parallel Prefix Trees: Brent-Kung (bka_addsub) vs Kogge-Stone (ksa_addsub)</text>',
-        '  <text x="540" y="50" text-anchor="middle" font-size="11.5" fill="#475569">Square = (p_i, g_i) pre-processing  |  Black circle = Black cell  |  Gray diamond = Carry out c_{i+1} (c_i routes to s_i)</text>',
-        render_panel("Brent-Kung Adder (W=8)", "Up-sweep + Down-sweep: 11 cells, 5 stages", 20.0, b_cells, b_stages, "#2563eb"),
-        render_panel("Kogge-Stone Adder (W=8)", "Minimum-depth prefix: 17 cells, 3 stages", 550.0, k_cells, k_stages, "#0f766e"),
-        '</svg>',
-    ]
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text("\n".join(svg) + "\n", encoding="utf-8")
-    print(f"Wrote {OUT_PATH} ({len(b_cells)} BKA cells, {len(k_cells)} KSA cells)")
+    f = Fig(1000, 500)
+    f.text(30, 30, "Parallel-prefix carry networks (W = 8)", size=16, anchor="start", weight="bold")
+
+    bka, nb = bka_cells(W)
+    ksa, nk = ksa_cells(W)
+    assert (len(bka), nb, len(ksa), nk) == (11, 5, 17, 3)
+    panel(f, 20, "Brent–Kung  (bka_addsub)", bka, nb, ["up 0", "up 1", "up 2", "down 0", "down 1"])
+    y_c = panel(f, 520, "Kogge–Stone  (ksa_addsub)", ksa, nk, ["level 0", "level 1", "level 2"])
+
+    # legend / equations (shared)
+    y = y_c + 72
+    f.rect(30, y - 10, 10, 10, name="legend-sq")
+    f.text(48, y, "pre-processing:  p = a XOR b′,  g = a AND b′,  b′ = b XOR ctrl", size=12, anchor="start")
+    f.dot(520, y - 5, r=4.6)
+    f.text(532, y, "black cell:  (G, P) ∘ (G′, P′) = (G + P·G′,  P·P′)", size=12, anchor="start")
+    f.dot(520, y + 21, r=2.6)
+    f.text(532, y + 26, "tap from a pass-through wire", size=12, anchor="start")
+    f.text(30, y + 26, "carry:  cᵢ₊₁ = Gᵢ:₀ + Pᵢ:₀·c₀,  c₀ = ctrl;   sum:  sᵢ = pᵢ XOR cᵢ", size=12, anchor="start")
+    f.text(30, y + 52, "result[W+1:W] (sign/zero extension) is formed from the carry-out outside the prefix tree.",
+           size=12, anchor="start", color=GREY)
+    f.save(OUT, "bka_vs_ksa_w8")
 
 
 if __name__ == "__main__":

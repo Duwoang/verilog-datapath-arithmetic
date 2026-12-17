@@ -11,5 +11,6 @@ CASE 10 : PASS
 CASE 11 : PASS
 CASE 12 : PASS
 EXH_W8: 524288 vectors, 0 mismatches
+EXH_W10: 8388608 vectors, 0 mismatches
 ALL TESTS PASSED
-- 4.1.Adder_Subtractor/4.1.3.Brent_Kung_Adder/4.1.3.Brent_Kung_Adder_tb.sv:149: Verilog $finish
+- 4.1.Adder_Subtractor/4.1.3.Brent_Kung_Adder/4.1.3.Brent_Kung_Adder_tb.sv:189: Verilog $finish

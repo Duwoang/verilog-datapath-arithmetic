@@ -19,7 +19,7 @@ module ksa_addsub #(
     output wire             cout, borrow, overflow
 );
 
-    localparam STAGES = $clog2(WIDTH);  // stages là log2(Width)
+    localparam STAGES = $clog2(WIDTH);  // ceil(log2(WIDTH)) prefix stages
 
     wire [WIDTH-1:0] b_eff;
     wire [WIDTH-1:0] P [0:STAGES];
@@ -39,8 +39,8 @@ module ksa_addsub #(
     genvar s, i;
     generate
         for (s = 0; s < STAGES; s = s + 1) begin : STAGE
-            for (i = 0; i < WIDTH; i = i + 1) begin : BIT // Black Cell: ghép prefix với prefix bên trái
-                if (i >= (1 << s)) begin : BLACK_CELL // có thể dịch đc i bit thì sẽ dịch
+            for (i = 0; i < WIDTH; i = i + 1) begin : BIT
+                if (i >= (1 << s)) begin : BLACK_CELL // black cell: combine with the prefix 2^s bits below
                     assign G[s+1][i] = G[s][i] | (P[s][i] & G[s][i-(1 << s)]);
                     assign P[s+1][i] = P[s][i] & P[s][i-(1 << s)];
                 end

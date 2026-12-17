@@ -81,11 +81,11 @@ module tb_leading_count_tree;
 
     initial begin
 
-        // Test cả LZC và LOC
+        // Test both LZC and LOC
         for (int m = 0; m < 2; m++) begin
             mode = 1'(m);
 
-            // Exhaustive test toàn bộ input (W=8, FANIN=2)
+            // Exhaustive over all inputs (W=8, FANIN=2)
             for (int x = 0; x < (1 << WIDTH); x++) begin
                 data = WIDTH'(x);
                 #1;
@@ -97,7 +97,7 @@ module tb_leading_count_tree;
                     );
             end
 
-            // Exhaustive test cho cấu hình lẻ (W=10, FANIN=4)
+            // Exhaustive, non-multiple configuration (W=10, FANIN=4)
             odd_mode = 1'(m);
             for (int x = 0; x < (1 << ODD_W); x++) begin
                 odd_data = ODD_W'(x);

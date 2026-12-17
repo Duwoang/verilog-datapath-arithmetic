@@ -1,100 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" width="980" height="460" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-  </defs>
-  <rect width="980" height="460" fill="#ffffff"/>
-  <text x="490" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Sequential Booth Radix-2 Datapath (booth_radix2)</text>
-  <text x="490" y="50" text-anchor="middle" font-size="11.5" fill="#475569">Q_reg[W:0] adds 1 MSB bit so unsigned inputs with MSB=1 (e.g. 128) are never read as negative</text>
-
-  <!-- Operand Prep -->
-  <rect x="28" y="80" width="210" height="145" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
-  <text x="133" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. Magnitude &amp; Sign Prep</text>
-  <text x="133" y="124" text-anchor="middle" font-size="11" fill="#334155">Inputs: a, b, a_signed, b_signed</text>
-  <text x="133" y="146" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#1e40af">a_mag[W+1:0] = |a|</text>
-  <text x="133" y="166" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#1e40af">b_mag[W:0]   = |b|</text>
-  <text x="133" y="192" text-anchor="middle" font-size="10.5" fill="#475569">result_sign = sign(a) XOR sign(b)</text>
-  <text x="133" y="210" text-anchor="middle" font-size="10" fill="#64748b">Latched on posedge clk (start=1)</text>
-
-  <!-- Registers M, A, Q, Qm1 -->
-  <rect x="290" y="80" width="150" height="48" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1.3"/>
-  <text x="365" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">M_reg [W+1:0]</text>
-  <text x="365" y="118" text-anchor="middle" font-size="10.5" fill="#475569">Multiplicand |a|</text>
-
-  <rect x="475" y="80" width="150" height="48" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1.3"/>
-  <text x="550" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">A_reg [W+1:0]</text>
-  <text x="550" y="118" text-anchor="middle" font-size="10.5" fill="#475569">Accumulator (init 0)</text>
-
-  <rect x="290" y="315" width="225" height="52" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
-  <text x="402" y="337" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Q_reg [W:0]  (W+1 bits)</text>
-  <text x="402" y="354" text-anchor="middle" font-size="10.5" fill="#1e40af">Shift right 1: {A_next[0], Q_reg[W:1]}</text>
-
-  <rect x="540" y="315" width="90" height="52" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
-  <text x="585" y="337" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Qm1</text>
-  <text x="585" y="354" text-anchor="middle" font-size="10.5" fill="#1e40af">Q_reg[0]</text>
-
-  <!-- Booth Decode + Add/Sub ALU -->
-  <rect x="290" y="170" width="145" height="90" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
-  <text x="362" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Booth Decode</text>
-  <g font-size="10.5" font-family="Consolas, monospace" fill="#334155">
-    <text x="304" y="210">01 : +M_reg</text>
-    <text x="304" y="227">10 : -M_reg</text>
-    <text x="304" y="244">00/11 :  0</text>
-  </g>
-
-  <polygon points="470,175 630,175 605,245 495,245" fill="#f0fdf4" stroke="#0f766e" stroke-width="1.5"/>
-  <text x="550" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Add / Sub</text>
-  <text x="550" y="224" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#115e59">A_next</text>
-
-  <!-- Control & Counter -->
-  <rect x="720" y="80" width="230" height="125" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
-  <text x="835" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Control &amp; Counter</text>
-  <text x="835" y="126" text-anchor="middle" font-size="11" fill="#334155">count: 0 .. WIDTH</text>
-  <text x="835" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Latency: WIDTH + 2 cycles</text>
-  <text x="835" y="166" text-anchor="middle" font-size="10.5" fill="#475569">(W=8 -&gt; 10 cyc, W=32 -&gt; 34 cyc)</text>
-  <text x="835" y="188" text-anchor="middle" font-size="10.5" font-family="Consolas, monospace" fill="#0f766e">count == WIDTH -&gt; done = 1</text>
-
-  <!-- Output Stage -->
-  <rect x="720" y="280" width="230" height="110" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
-  <text x="835" y="302" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Output Assembly</text>
-  <text x="835" y="324" text-anchor="middle" font-size="10.5" font-family="Consolas, monospace" fill="#1e40af">mag = {A_next[W-1:0], Q_reg[W:1]}</text>
-  <text x="835" y="352" text-anchor="middle" font-size="11" fill="#0f172a">result = result_sign ? -mag : mag</text>
-  <text x="835" y="376" text-anchor="middle" font-size="10" fill="#64748b">Registered on final cycle</text>
-
-  <!-- Note Box -->
-  <rect x="28" y="275" width="225" height="122" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="140" y="296" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Why +1 bit in Q_reg?</text>
-  <text x="140" y="316" text-anchor="middle" font-size="10.2" fill="#334155">b = 8'd128: 8b Q reads MSB as -128.</text>
-  <text x="140" y="334" text-anchor="middle" font-size="10.2" font-family="Consolas, monospace" fill="#1e40af">9b Q = 0_1000_0000:</text>
-  <text x="140" y="352" text-anchor="middle" font-size="10.2" font-family="Consolas, monospace" fill="#334155">(Q7,Q6)=10 -&gt; -M*2^7</text>
-  <text x="140" y="369" text-anchor="middle" font-size="10.2" font-family="Consolas, monospace" fill="#334155">(Q8,Q7)=01 -&gt; +M*2^8</text>
-  <text x="140" y="387" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Net contribution = +128*M</text>
-
-  <!-- Arrows -->
-  <line x1="238" y1="104" x2="286" y2="104" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
-  <path d="M 238,164 L 264,164 L 264,340 L 286,340" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
-  <path d="M 133,225 L 133,255 L 250,255 L 250,425 L 835,425 L 835,394" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr)"/>
-  <text x="500" y="418" text-anchor="middle" font-size="10.5" fill="#475569">result_sign</text>
-
-  <line x1="365" y1="128" x2="495" y2="173" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
-  <line x1="550" y1="128" x2="550" y2="171" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
-  <line x1="435" y1="215" x2="478" y2="215" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
-
-  <!-- Feedback bus: A_next -> A_reg (>>>1) & Q_reg[W] -->
-  <path d="M 550,245 L 550,275 L 665,275 L 665,104 L 629,104" fill="none" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr)"/>
-  <text x="674" y="195" font-size="10.5" fill="#0f766e">A_next &gt;&gt;&gt; 1</text>
-  <path d="M 550,275 L 402,275 L 402,311" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr)"/>
-  <text x="468" y="295" font-size="10.5" fill="#2563eb">A_next[0] -&gt; Q[W]</text>
-
-  <!-- Q_reg[0] & Qm1 -> Booth Decode -->
-  <path d="M 515,341 L 536,341" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr)"/>
-  <path d="M 585,367 L 585,392 L 362,392 L 362,264" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
-  <text x="470" y="386" text-anchor="middle" font-size="10.5" fill="#334155">{Q_reg[0], Qm1}</text>
-
-  <!-- A_next & Q_reg -> Output -->
-  <path d="M 665,275 L 690,275 L 690,320 L 716,320" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
-  <path d="M 630,350 L 716,350" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
-  <line x1="835" y1="205" x2="835" y2="276" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arr)"/>
-  <text x="843" y="246" font-size="10.5" fill="#0f766e">count == W -&gt; write</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>
+<rect width="1000" height="560" fill="#ffffff"/>
+<text x="30.0" y="30.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Sequential Booth radix-2 multiplier datapath (booth_radix2)</text>
+<text x="115.0" y="132.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">a, b, a_signed, b_signed</text>
+<rect x="30.0" y="170.0" width="170.0" height="110.0" fill="#f4f4f4" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="115.0" y="203.7" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Sign / magnitude</text>
+<text x="115.0" y="220.7" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">|a| → M_reg</text>
+<text x="115.0" y="237.7" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">|b| → Q_reg</text>
+<text x="115.0" y="254.7" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">sign = sa ⊕ sb</text>
+<rect x="300.0" y="70.0" width="170.0" height="46.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="385.0" y="88.7" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">M_reg [W+1:0]</text>
+<text x="385.0" y="105.7" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">|a|, W+2 bits</text>
+<rect x="300.0" y="170.0" width="170.0" height="60.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="385.0" y="195.7" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">ADD / SUB</text>
+<text x="385.0" y="212.7" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">A_next</text>
+<rect x="540.0" y="170.0" width="190.0" height="60.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="635.0" y="187.2" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Booth decode</text>
+<text x="635.0" y="204.2" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">01 → +M,  10 → −M</text>
+<text x="635.0" y="221.2" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">00, 11 → keep</text>
+<rect x="260.0" y="300.0" width="150.0" height="44.0" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="335.0" y="326.2" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">A_reg [W+1:0]</text>
+<rect x="410.0" y="300.0" width="150.0" height="44.0" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="485.0" y="326.2" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Q_reg [W:0]</text>
+<rect x="560.0" y="300.0" width="60.0" height="44.0" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="590.0" y="326.2" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Qm1</text>
+<rect x="780.0" y="70.0" width="190.0" height="80.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="875.0" y="97.2" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Control</text>
+<text x="875.0" y="114.2" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">count = 0 … W</text>
+<text x="875.0" y="131.2" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">W+1 iterations</text>
+<rect x="660.0" y="410.0" width="310.0" height="70.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="815.0" y="432.2" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Output (last cycle)</text>
+<text x="815.0" y="449.2" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">mag = {A_next[W-1:0], Q_reg[W:1]}</text>
+<text x="815.0" y="466.2" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">result = sign ? −mag : mag</text>
+<polyline points="115.0,140.0 115.0,170.0" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arr)"/>
+<polyline points="200.0,200.0 240.0,200.0 240.0,93.0 300.0,93.0" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arr)"/>
+<polyline points="115.0,280.0 115.0,380.0 485.0,380.0 485.0,344.0" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arr)"/>
+<polyline points="385.0,116.0 385.0,170.0" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arr)"/>
+<polyline points="320.0,300.0 320.0,230.0" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arr)"/>
+<polyline points="380.0,230.0 380.0,300.0" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arr)"/>
+<polyline points="455.0,230.0 455.0,252.0 700.0,252.0 700.0,410.0" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arr)"/>
+<polyline points="560.0,300.0 560.0,230.0" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arr)"/>
+<polyline points="540.0,200.0 470.0,200.0" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arr)"/>
+<polyline points="60.0,280.0 60.0,445.0 660.0,445.0" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arr)"/>
+<polyline points="900.0,150.0 900.0,410.0" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arr)"/>
+<polyline points="815.0,480.0 815.0,515.0" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="505.0" y="192.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">op</text>
+<text x="568.0" y="285.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">{Q₀, Q₋₁}</text>
+<text x="392.0" y="272.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">A_next</text>
+<text x="330.0" y="272.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">A</text>
+<text x="908.0" y="285.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">done</text>
+<text x="72.0" y="438.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">sign</text>
+<text x="825.0" y="513.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">result [2W-1:0]</text>
+<text x="30.0" y="507.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Each cycle: A_reg ← A_next &gt;&gt;&gt; 1,  Q_reg ← {A_next[0], Q_reg[W:1]},  Qm1 ← Q_reg[0].</text>
+<text x="30.0" y="528.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">Q_reg has W+1 bits so an unsigned b with MSB = 1 is not recoded as negative; latency W+2 cycles.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjZDRjOTFmYS1lZDU2LTRlYjYtOTI2ZS00YWQxZTYxZDQyOGIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHr6zctoixX2001H22GdgCgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplNDcyOTIwNS01YTliLTRjOWItYTY5ZS04MjVhNzlkMDA2YmRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoxporE7qQ0zTjYNmMoi0mvQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg8MYPPMDRboDfwjblioAEs6fOkKyLoQtwwDFCqyfoSDGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNvLS9Gdr9wyeVpJroKA8h0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIx/WFWNHfax+OyFzGymdrW/WPQW9H0qq6MSF3PFboKSZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSNeZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmNkNGM5MWZhLWVkNTYtNGViNi05MjZlLTRhZDFlNjFkNDI4Yi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFhZGRmYzVlLTFjNTItNGI5ZC05NzRhLTY3YThlM2RjYTI1MXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDwxg88wNFugN/CNuWKgASzp86QrIuhC3DAMUKrJ+hIMaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggmWYQg+WYQPyFOr+kSScHKZAlzUAPI9RDyxtvKkUKuK+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggp0bIapOJEyo3X00jL3XlTJz0TOw8lmzXt//nXziWcFZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQF9bzqq5ZBy1f1s/Qeb+ahEDjEixrr9hPbZzg2Ern572nJ3y0dx1a5lLhknhjMOes3x/RcNF6yw93Le5sKIuJl0=</c2pa:manifest></metadata></svg>

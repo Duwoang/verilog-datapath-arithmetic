@@ -67,8 +67,9 @@ module tb_csa_addsub;
             uexp=(tsa ? -ua:ua)+(tsb ? -ub:ub)+(tsc ? -uc:uc);
 
             // Flags
-            ec=!tas&&!tbs&&!tcs&&!tsa&&!tsb&&!tsc&&uexp[WIDTH];
-            eb=!tas&&!tbs&&!tcs&&(uexp[WIDTH+2]);
+            // cout: U+U+U sum >= 2^WIDTH (does not fit in WIDTH bits)
+            ec=!tas&&!tbs&&!tcs&&!tsa&&!tsb&&!tsc&&(|uexp[WIDTH+2:WIDTH]);
+            eb=!tas&&!tbs&&!tcs&&(tsa||tsb||tsc)&&uexp[WIDTH+2];
             eo=tas&&tbs&&tcs&&(exp[WIDTH+2:WIDTH]!={3{exp[WIDTH-1]}});
 
             // Compare
@@ -89,6 +90,7 @@ module tb_csa_addsub;
         // U + U + U
         check(1,5,3,2,0,0,0,0,0,0);
         check(2,{WIDTH{1'b1}},1,1,0,0,0,0,0,0);
+        check(17,{WIDTH{1'b1}},{WIDTH{1'b1}},{WIDTH{1'b1}},0,0,0,0,0,0); // max+max+max: sum >= 2^(WIDTH+1), cout = 1
 
         // U - U + U
         check(3,10,3,2,0,0,0,0,1,0);
@@ -142,7 +144,7 @@ module tb_csa_addsub;
                             exp4 = (sa4 ? -sa_v : sa_v) + (sb4 ? -sb_v : sb_v) + (sc4 ? -sc_v : sc_v);
                             ua_v = {3'b000, a4}; ub_v = {3'b000, b4}; uc_v = {3'b000, c4};
                             uexp4 = (sa4 ? -ua_v : ua_v) + (sb4 ? -ub_v : ub_v) + (sc4 ? -uc_v : uc_v);
-                            ec4 = !as4 && !bs4 && !cs4 && !sa4 && !sb4 && !sc4 && uexp4[4];
+                            ec4 = !as4 && !bs4 && !cs4 && !sa4 && !sb4 && !sc4 && (|uexp4[6:4]);
                             eb4 = !as4 && !bs4 && !cs4 && (sa4 || sb4 || sc4) && uexp4[6];
                             eo4 = as4 && bs4 && cs4 && (exp4[6:4] != {3{exp4[3]}});
                             if ((res4 !== exp4) || (cout4 !== ec4) || (borrow4 !== eb4) || (ovf4 !== eo4)) begin

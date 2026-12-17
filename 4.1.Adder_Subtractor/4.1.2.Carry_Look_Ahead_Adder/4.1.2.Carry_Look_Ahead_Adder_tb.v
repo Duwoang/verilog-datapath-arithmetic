@@ -47,7 +47,8 @@ module tb_cla_addsub;
         input [WIDTH-1:0] ta, tb;
         input tctrl, tas, tbs;
 
-        reg [WIDTH+1:0] ea, eb, exp;
+        reg [WIDTH+1:0] exp;
+        reg signed [WIDTH+2:0] sa, sb, sexp;   // independent reference: true signed value
         reg [WIDTH:0]   tmp;
         reg ec, eborrow, eoverflow;
 
@@ -58,32 +59,21 @@ module tb_cla_addsub;
             a_signed = tas;
             b_signed = tbs;
             #1;
+            // Reference model: exact integer value in WIDTH+3 bits (no a + ~b + 1 trick)
+            sa   = tas ? $signed({{3{ta[WIDTH-1]}}, ta}) : $signed({3'b000, ta});
+            sb   = tbs ? $signed({{3{tb[WIDTH-1]}}, tb}) : $signed({3'b000, tb});
+            sexp = tctrl ? (sa - sb) : (sa + sb);
+            exp  = sexp[WIDTH+1:0];
 
-            // Extension
-            ea = tas ? {{2{ta[WIDTH-1]}}, ta} : {{2{1'b0}}, ta};
-            eb = tbs ? {{2{tb[WIDTH-1]}}, tb} : {{2{1'b0}}, tb};
-
-            // Expected result
-            exp = tctrl ? (ea + ~eb + 1'b1) : (ea + eb);
-
-            // Cout
-            if (!tctrl)
-                tmp = {1'b0, ta} + {1'b0, tb};
-            else
-                tmp = {1'b0, ta} + {1'b0, ~tb} + 1'b1;
-
-            ec = tmp[WIDTH];
+            // Cout (carry-out of the WIDTH-bit operation): add -> sum >= 2^W, sub -> a >= b
+            tmp = {1'b0, ta} + {1'b0, tb};
+            ec  = tctrl ? (ta >= tb) : tmp[WIDTH];
 
             // Borrow: U - U only
             eborrow = tctrl && !tas && !tbs && (ta < tb);
 
             // Overflow: S + S / S - S only
-            eoverflow = tas && tbs &&
-                (tctrl
-                    ? (ta[WIDTH-1] ^ tb[WIDTH-1]) &
-                      (exp[WIDTH-1] ^ ta[WIDTH-1])
-                    : ~(ta[WIDTH-1] ^ tb[WIDTH-1]) &
-                      (exp[WIDTH-1] ^ ta[WIDTH-1]));
+            eoverflow = tas && tbs && (sexp[WIDTH+2:WIDTH-1] != {4{sexp[WIDTH+2]}});   // value outside [-2^(W-1), 2^(W-1)-1]
 
             // Compare
             if ((result !== exp) || (cout !== ec) || (borrow !== eborrow) || (overflow !== eoverflow)) begin
@@ -121,7 +111,8 @@ module tb_cla_addsub;
         // Exhaustive W=8 across all 8 (ctrl, a_signed, b_signed) modes
         begin : EXH_W8
             integer m, ia, ib;
-            reg [9:0] ea8, eb8, exp8;
+            reg [9:0] exp8;
+            integer va8, vb8, vr8;   // independent reference: plain integers
             reg [8:0] tmp8;
             reg ec8, ebor8, eovf8;
             for (m = 0; m < 8; m = m + 1) begin
@@ -130,13 +121,14 @@ module tb_cla_addsub;
                     for (ib = 0; ib < 256; ib = ib + 1) begin
                         a8 = ia[7:0]; b8 = ib[7:0];
                         #1;
-                        ea8  = as8 ? {{2{a8[7]}}, a8} : {2'b00, a8};
-                        eb8  = bs8 ? {{2{b8[7]}}, b8} : {2'b00, b8};
-                        exp8 = ctrl8 ? (ea8 + ~eb8 + 10'd1) : (ea8 + eb8);
-                        tmp8 = ctrl8 ? ({1'b0, a8} + {1'b0, ~b8} + 9'd1) : ({1'b0, a8} + {1'b0, b8});
-                        ec8  = tmp8[8];
+                        va8  = (as8 && a8[7]) ? ia - 256 : ia;
+                        vb8  = (bs8 && b8[7]) ? ib - 256 : ib;
+                        vr8  = ctrl8 ? (va8 - vb8) : (va8 + vb8);
+                        exp8 = vr8[9:0];
+                        tmp8 = {1'b0, a8} + {1'b0, b8};
+                        ec8  = ctrl8 ? (a8 >= b8) : tmp8[8];
                         ebor8 = ctrl8 && !as8 && !bs8 && (a8 < b8);
-                        eovf8 = as8 && bs8 && (ctrl8 ? ((a8[7]^b8[7]) & (exp8[7]^a8[7])) : (~(a8[7]^b8[7]) & (exp8[7]^a8[7])));
+                        eovf8 = as8 && bs8 && ((vr8 < -128) || (vr8 > 127));
                         if ((res8 !== exp8) || (cout8 !== ec8) || (borrow8 !== ebor8) || (ovf8 !== eovf8)) begin
                             if (errors < 10)
                                 $display("EXH FAIL: m=%0d a=%0d b=%0d got=(%h,%b,%b,%b) exp=(%h,%b,%b,%b)",

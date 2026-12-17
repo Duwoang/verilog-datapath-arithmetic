@@ -31,7 +31,7 @@ module csa_addsub #(
     assign b_ext = {{2{b_signed ? b[WIDTH-1] : 1'b0}}, b};
     assign c_ext = {{2{c_signed ? c[WIDTH-1] : 1'b0}}, c};
 
-    // +X → X, -X → ~X + 1      Chuyển về dạng bù 1
+    // +X -> X, -X -> ~X (+1 added later as correction)
     assign a_eff = a_ext ^ {(WIDTH+2){sub_a}};
     assign b_eff = b_ext ^ {(WIDTH+2){sub_b}};
     assign c_eff = c_ext ^ {(WIDTH+2){sub_c}};
@@ -49,13 +49,13 @@ module csa_addsub #(
     //================================================
     // 3. CORRECTION
     //
-    // Mỗi operand bị trừ cần +1:
+    // Each subtracted operand needs a +1:
     // A-B+C = A+~B+C+1
     // A+B-C = A+B+~C+1
     // A-B-C = A+~B+~C+2
     //================================================
     wire [WIDTH+2:0] correction;
-    assign correction ={{(WIDTH+2){1'b0}}, sub_a} + {{(WIDTH+2){1'b0}}, sub_b} + {{(WIDTH+2){1'b0}}, sub_c}; // mở rộng sub
+    assign correction ={{(WIDTH+2){1'b0}}, sub_a} + {{(WIDTH+2){1'b0}}, sub_b} + {{(WIDTH+2){1'b0}}, sub_c}; // number of subtracted operands (0..3)
 
     //================================================
     // 4. FINAL ADDITION
@@ -66,13 +66,15 @@ module csa_addsub #(
     // 5. FLAGS
     //================================================
 
-    // Carry của WIDTH-bit, chỉ có ý nghĩa khi A+B+C (UNSIGNED)
-    assign cout = (!a_signed && !b_signed && !c_signed && !sub_a && !sub_b && !sub_c) ? result[WIDTH] : 1'b0;
+    // Unsigned carry-out (A+B+C only): 1 when the sum does not fit in WIDTH bits.
+    // A 3-operand sum can reach 3*(2^WIDTH-1), so both result[WIDTH] and
+    // result[WIDTH+1] must be checked (e.g. W=8: 255+255+255 = 765 -> result[8] = 0).
+    assign cout = (!a_signed && !b_signed && !c_signed && !sub_a && !sub_b && !sub_c) ? (|result[WIDTH+1:WIDTH]) : 1'b0;
 
-    // Borrow: chỉ xét UNSIGNED subtraction (kết quả âm ở bit dấu WIDTH+2)
+    // Borrow: unsigned subtraction only (true result negative, sign bit WIDTH+2)
     assign borrow = (!a_signed && !b_signed && !c_signed) && (sub_a || sub_b || sub_c) && result[WIDTH+2];
 
-    // Overflow: chỉ xét khi cả 3 operand đều SIGNED, Full result không còn là sign-extension của WIDTH-bit result
+    // Overflow: all three operands signed and the exact result does not fit in WIDTH bits
     assign overflow = a_signed && b_signed && c_signed && (result[WIDTH+2:WIDTH] != {3{result[WIDTH-1]}});
 
 endmodule

@@ -20,11 +20,11 @@ module bka_addsub #(
     output wire             cout, borrow, overflow
 );
 
-    localparam LEVELS = $clog2(WIDTH);  // level up là log2(Width)
-    localparam FINAL  = 2*LEVELS - 1;   // level down là level up -1
+    localparam LEVELS = $clog2(WIDTH);  // up-sweep levels = ceil(log2(WIDTH))
+    localparam FINAL  = 2*LEVELS - 1;   // last level index (up-sweep + LEVELS-1 down-sweep levels)
 
     wire [WIDTH-1:0] b_eff;
-    wire [WIDTH-1:0] P [0:FINAL];      // tầng Width bit, Final +  1 tầng
+    wire [WIDTH-1:0] P [0:FINAL];      // one WIDTH-bit P/G vector per level
     wire [WIDTH-1:0] G [0:FINAL];
     wire [WIDTH:0]   carry;
 
@@ -43,8 +43,8 @@ module bka_addsub #(
     generate
         for (s = 0; s < LEVELS; s = s + 1) begin : UP_STAGE
             for (i = 0; i < WIDTH; i = i + 1) begin : UP_BIT
-                if (((i+1) % (1 << (s+1))) == 0) begin : BLACK_CELL     // Điều kiện đặt Black Cell: i+1 chia hết cho 2^(s+1)
-            // → ghép prefix hiện tại với prefix cách s bit
+                if (((i+1) % (1 << (s+1))) == 0) begin : BLACK_CELL     // black cell when (i+1) is a multiple of 2^(s+1)
+            // combine with the prefix 2^s bits below
                     assign G[s+1][i] = G[s][i] | (P[s][i] & G[s][i-(1<<s)]);
                     assign P[s+1][i] = P[s][i] & P[s][i-(1<<s)];
                 end
@@ -62,13 +62,13 @@ module bka_addsub #(
     genvar d, j;
     generate
         for (d = 0; d < LEVELS-1; d = d + 1) begin : DOWN_STAGE
-            // Khoảng cách giảm dần: 8, 4, 2, 1, ...
+            // span shrinks each level: ..., 4, 2, 1
             localparam DIST = 1 << (LEVELS-2-d);
 
             for (j = 0; j < WIDTH; j = j + 1) begin : DOWN_BIT
-                // Chọn node còn thiếu để hoàn thiện prefix
-                if ((j >= 3*DIST-1) && (((j+1) % (2*DIST)) == DIST)) begin : BLACK_CELL     // Black Cell khi j >= 3*DIST-1 và (j+1) nằm tại vị trí DIST
-            // → ghép prefix hiện tại với prefix cách DIST bit
+                // fill in the prefixes the up-sweep did not complete
+                if ((j >= 3*DIST-1) && (((j+1) % (2*DIST)) == DIST)) begin : BLACK_CELL     // black cell when j >= 3*DIST-1 and (j+1) mod 2*DIST == DIST
+            // combine with the prefix DIST bits below
                     assign G[LEVELS+d+1][j] = G[LEVELS+d][j] | (P[LEVELS+d][j] & G[LEVELS+d][j-DIST]);
                     assign P[LEVELS+d+1][j] = P[LEVELS+d][j] & P[LEVELS+d][j-DIST];
                 end
@@ -106,13 +106,13 @@ module bka_addsub #(
     //========================================
     // 6. FLAGS
     //========================================
-    // Carry out của WIDTH-bit operation
+    // Carry-out of the WIDTH-bit operation
     assign cout = carry[WIDTH];
 
-    // Borrow: chỉ U - U
+    // Borrow: U - U only
     assign borrow = ctrl & (~a_signed) & (~b_signed) & (~cout);
 
-    // Overflow: chỉ S + S / S - S
+    // Overflow: S + S / S - S only
     assign overflow = a_signed & b_signed & (carry[WIDTH-1] ^ carry[WIDTH]);
 
 endmodule

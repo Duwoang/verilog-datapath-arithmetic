@@ -20,8 +20,8 @@ module shift_add_multiplier #(
     //========================================
     // REGISTERS
     //========================================
-    reg [2*WIDTH-1:0]   A_reg, ACC; // để chứa shift và accumulation
-    reg [WIDTH-1:0]     B_reg;      // chỉ đọc B[0] rồi shift phải
+    reg [2*WIDTH-1:0]   A_reg, ACC; // shifted multiplicand / accumulator
+    reg [WIDTH-1:0]     B_reg;      // multiplier: test B[0], then shift right
     reg [WIDTH-1:0]     count;
     reg                 result_sign;
 
@@ -47,7 +47,7 @@ module shift_add_multiplier #(
             done        <= 0;
         end
         else if (start) begin
-            // Đưa operand về dạng tuyệt đối
+            // Convert operands to magnitude (absolute value)
             A_reg       <= (a_signed && a[WIDTH-1]) ? (~a_ext + 1'b1) : a_ext;
             B_reg       <= (b_signed && b[WIDTH-1]) ? b_neg : b;
             ACC         <= 0;
@@ -57,7 +57,7 @@ module shift_add_multiplier #(
             done        <= 0;
         end
         else if (!done) begin
-            // B[0] = 1 -> cộng A vào accumulator
+            // B[0] = 1 -> add A to the accumulator
             if (B_reg[0])
                 ACC <= ACC + A_reg;
 
@@ -65,7 +65,7 @@ module shift_add_multiplier #(
             A_reg <= A_reg << 1;
             B_reg <= B_reg >> 1;
 
-            // Hoàn thành WIDTH vòng
+            // All WIDTH iterations done
             if (count == LAST_CNT) begin
                 result <= result_sign ? -(B_reg[0] ? ACC + A_reg : ACC) : (B_reg[0] ? ACC + A_reg : ACC);
                 done   <= 1'b1;

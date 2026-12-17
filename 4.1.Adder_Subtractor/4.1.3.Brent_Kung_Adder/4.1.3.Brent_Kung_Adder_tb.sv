@@ -9,6 +9,12 @@ module tb_bka_addsub;
     wire [WIDTH+1:0] result;
     wire             cout, borrow, overflow;
 
+    // Non-power-of-2 width: exercises the incomplete prefix tree
+    reg  [9:0] a10, b10;
+    reg        ctrl10, as10, bs10;
+    wire [11:0] res10;
+    wire       cout10, borrow10, ovf10;
+
     reg  [7:0] a8, b8;
     reg        ctrl8, as8, bs8;
     wire [9:0] res8;
@@ -26,6 +32,12 @@ module tb_bka_addsub;
         .cout(cout), .borrow(borrow), .overflow(overflow)
     );
 
+    bka_addsub #(.WIDTH(10)) DUT10 (
+        .a(a10), .b(b10), .ctrl(ctrl10),
+        .a_signed(as10), .b_signed(bs10),
+        .result(res10), .cout(cout10), .borrow(borrow10), .overflow(ovf10)
+    );
+
     bka_addsub #(.WIDTH(8)) DUT8 (
         .a(a8), .b(b8), .ctrl(ctrl8),
         .a_signed(as8), .b_signed(bs8),
@@ -40,7 +52,8 @@ module tb_bka_addsub;
         input [WIDTH-1:0] ta, tb;
         input tctrl, tas, tbs;
 
-        reg [WIDTH+1:0]  ea, eb, exp;
+        reg [WIDTH+1:0] exp;
+        reg signed [WIDTH+2:0] sa, sb, sexp;   // independent reference: true signed value
         reg [WIDTH:0]    tmp;
         reg              ec, eborrow, eoverflow;
 
@@ -48,28 +61,21 @@ module tb_bka_addsub;
             a = ta; b = tb;
             ctrl = tctrl; a_signed = tas; b_signed = tbs;
             #1;
+            // Reference model: exact integer value in WIDTH+3 bits (no a + ~b + 1 trick)
+            sa   = tas ? $signed({{3{ta[WIDTH-1]}}, ta}) : $signed({3'b000, ta});
+            sb   = tbs ? $signed({{3{tb[WIDTH-1]}}, tb}) : $signed({3'b000, tb});
+            sexp = tctrl ? (sa - sb) : (sa + sb);
+            exp  = sexp[WIDTH+1:0];
 
-            // Sign / zero extension
-            ea = tas ? {{2{ta[WIDTH-1]}},ta} : {{2{1'b0}},ta};
-            eb = tbs ? {{2{tb[WIDTH-1]}},tb} : {{2{1'b0}},tb};
-
-            // Expected full result
-            exp = tctrl ? (ea + ~eb + 1'b1) : (ea + eb);
-
-            // Expected cout: WIDTH-bit operation
-            tmp = tctrl ? ({1'b0,ta} + {1'b0,~tb} + 1'b1) : ({1'b0,ta} + {1'b0,tb});
-            ec = tmp[WIDTH];
+            // Cout (carry-out of the WIDTH-bit operation): add -> sum >= 2^W, sub -> a >= b
+            tmp = {1'b0, ta} + {1'b0, tb};
+            ec  = tctrl ? (ta >= tb) : tmp[WIDTH];
 
             // Borrow: U - U only
             eborrow = tctrl && !tas && !tbs && (ta < tb);
 
             // Overflow: S + S / S - S only
-            eoverflow = tas && tbs &&
-                (tctrl
-                    ? (ta[WIDTH-1] ^ tb[WIDTH-1]) &
-                      (exp[WIDTH-1] ^ ta[WIDTH-1])
-                    : ~(ta[WIDTH-1] ^ tb[WIDTH-1]) &
-                      (exp[WIDTH-1] ^ ta[WIDTH-1]));
+            eoverflow = tas && tbs && (sexp[WIDTH+2:WIDTH-1] != {4{sexp[WIDTH+2]}});   // value outside [-2^(W-1), 2^(W-1)-1]
 
             // Compare
             if ((result !== exp) || (cout !== ec) || (borrow !== eborrow) || (overflow !== eoverflow)) begin
@@ -112,7 +118,8 @@ module tb_bka_addsub;
         // Exhaustive W=8 across all 8 (ctrl, a_signed, b_signed) modes
         begin : EXH_W8
             integer m, ia, ib;
-            reg [9:0] ea8, eb8, exp8;
+            reg [9:0] exp8;
+            integer va8, vb8, vr8;   // independent reference: plain integers
             reg [8:0] tmp8;
             reg ec8, ebor8, eovf8;
             for (m = 0; m < 8; m = m + 1) begin
@@ -121,13 +128,14 @@ module tb_bka_addsub;
                     for (ib = 0; ib < 256; ib = ib + 1) begin
                         a8 = ia[7:0]; b8 = ib[7:0];
                         #1;
-                        ea8  = as8 ? {{2{a8[7]}}, a8} : {2'b00, a8};
-                        eb8  = bs8 ? {{2{b8[7]}}, b8} : {2'b00, b8};
-                        exp8 = ctrl8 ? (ea8 + ~eb8 + 10'd1) : (ea8 + eb8);
-                        tmp8 = ctrl8 ? ({1'b0, a8} + {1'b0, ~b8} + 9'd1) : ({1'b0, a8} + {1'b0, b8});
-                        ec8  = tmp8[8];
+                        va8  = (as8 && a8[7]) ? ia - 256 : ia;
+                        vb8  = (bs8 && b8[7]) ? ib - 256 : ib;
+                        vr8  = ctrl8 ? (va8 - vb8) : (va8 + vb8);
+                        exp8 = vr8[9:0];
+                        tmp8 = {1'b0, a8} + {1'b0, b8};
+                        ec8  = ctrl8 ? (a8 >= b8) : tmp8[8];
                         ebor8 = ctrl8 && !as8 && !bs8 && (a8 < b8);
-                        eovf8 = as8 && bs8 && (ctrl8 ? ((a8[7]^b8[7]) & (exp8[7]^a8[7])) : (~(a8[7]^b8[7]) & (exp8[7]^a8[7])));
+                        eovf8 = as8 && bs8 && ((vr8 < -128) || (vr8 > 127));
                         if ((res8 !== exp8) || (cout8 !== ec8) || (borrow8 !== ebor8) || (ovf8 !== eovf8)) begin
                             if (errors < 10)
                                 $display("EXH FAIL: m=%0d a=%0d b=%0d got=(%h,%b,%b,%b) exp=(%h,%b,%b,%b)",
@@ -139,8 +147,40 @@ module tb_bka_addsub;
             end
         end
 
+        // Exhaustive W=10 (non-power-of-2) across all 8 modes
+        begin : EXH_W10
+            integer m, ia, ib, va, vb, vr;
+            reg [11:0] expn;
+            reg [10:0]   tmpn;
+            reg ecn, eborn, eovfn;
+            for (m = 0; m < 8; m = m + 1) begin
+                ctrl10 = m[2]; as10 = m[1]; bs10 = m[0];
+                for (ia = 0; ia < 1024; ia = ia + 1) begin
+                    for (ib = 0; ib < 1024; ib = ib + 1) begin
+                        a10 = ia[9:0]; b10 = ib[9:0];
+                        #1;
+                        va    = (as10 && a10[9]) ? ia - 1024 : ia;
+                        vb    = (bs10 && b10[9]) ? ib - 1024 : ib;
+                        vr    = ctrl10 ? (va - vb) : (va + vb);
+                        expn  = vr[11:0];
+                        tmpn  = {1'b0, a10} + {1'b0, b10};
+                        ecn   = ctrl10 ? (a10 >= b10) : tmpn[10];
+                        eborn = ctrl10 && !as10 && !bs10 && (a10 < b10);
+                        eovfn = as10 && bs10 && ((vr < -512) || (vr > 511));
+                        if ((res10 !== expn) || (cout10 !== ecn) || (borrow10 !== eborn) || (ovf10 !== eovfn)) begin
+                            if (errors < 10)
+                                $display("EXH_W10 FAIL: m=%0d a=%0d b=%0d got=(%h,%b,%b,%b) exp=(%h,%b,%b,%b)",
+                                         m, a10, b10, res10, cout10, borrow10, ovf10, expn, ecn, eborn, eovfn);
+                            errors = errors + 1;
+                        end
+                    end
+                end
+            end
+        end
+
         if (errors == 0) begin
             $display("EXH_W8: 524288 vectors, 0 mismatches");
+            $display("EXH_W10: 8388608 vectors, 0 mismatches");
             $display("ALL TESTS PASSED");
         end
         else

@@ -5,11 +5,11 @@ module msb_priority_encoder_tree #(
 )(
     input  logic [WIDTH-1:0] in,
     output logic             valid,
-    output logic [POS_W-1:0] position   
+    output logic [POS_W-1:0] position
 );
 
     generate
-        if (WIDTH <= FANIN) begin : LEAF            // trường hợp width bé hơn group, làm như linear
+        if (WIDTH <= FANIN) begin : LEAF            // WIDTH <= FANIN: leaf, linear priority encoder
             always_comb begin
                 valid    = 1'b0;
                 position = '0;
@@ -23,27 +23,29 @@ module msb_priority_encoder_tree #(
         end
 
         else begin : TREE                         // Recursive case
-            localparam int GROUP_W = (WIDTH + FANIN - 1) / FANIN;             //kích thước group, cộng thêm nếu lẻ bit
-            localparam int NUM_GROUPS = (WIDTH + GROUP_W - 1) / GROUP_W;      // Slg group, cộng thêm nếu lẻ group
+            localparam int GROUP_W = (WIDTH + FANIN - 1) / FANIN;             // group width (ceil)
+            localparam int NUM_GROUPS = (WIDTH + GROUP_W - 1) / GROUP_W;      // number of groups (ceil)
 
-            logic [NUM_GROUPS-1:0] child_valid;         //tạo valis cho từng group
-            logic [POS_W-1:0] child_pos [NUM_GROUPS];   //tạo positon cho từng group, 2 chiều do position vector bit
+            logic [NUM_GROUPS-1:0] child_valid;         // per-group valid
+            logic [POS_W-1:0] child_pos [NUM_GROUPS];   // per-group local position
 
-            for (genvar g = 0; g < NUM_GROUPS; g++) begin : GROUP
-                localparam int START = (WIDTH - (g + 1) * GROUP_W > 0) ? WIDTH - (g + 1) * GROUP_W : 0;         //Xác định vị trí bắt đầu của group trong input.
-                localparam int THIS_W = ((WIDTH - g * GROUP_W) < GROUP_W) ? (WIDTH - g * GROUP_W) : GROUP_W;    //Xác định width của nhóm này
+            // genvar declared outside the loop: Quartus 18.1 rejects `for (genvar ...)` (Error 10170)
+            genvar gi;
+            for (gi = 0; gi < NUM_GROUPS; gi++) begin : GROUP
+                localparam int START = (WIDTH - (gi + 1) * GROUP_W > 0) ? WIDTH - (gi + 1) * GROUP_W : 0;         // LSB index of this group (clamped at 0)
+                localparam int THIS_W = ((WIDTH - gi * GROUP_W) < GROUP_W) ? (WIDTH - gi * GROUP_W) : GROUP_W;    // width of this group (last group may be narrower)
 
                 msb_priority_encoder_tree #(
                     .WIDTH (THIS_W),
                     .FANIN (FANIN),
                     .POS_W (POS_W)
                 ) child (
-                    .in       (in[START +: THIS_W]),        // bắt đầu tại bit START, lấy WIDTH bit theo chiều tăng index
-                    .valid    (child_valid[g]),
-                    .position (child_pos[g])
+                    .in       (in[START +: THIS_W]),        // THIS_W bits starting at bit START
+                    .valid    (child_valid[gi]),
+                    .position (child_pos[gi])
                 );
             end
-            //Sau khi xử lí xong position
+            // Select the first valid group (MSB side) and form the global position
             always_comb begin
                 logic [POS_W-1:0] g_start;
                 g_start  = '0;
@@ -109,7 +111,7 @@ module leading_count_tree #(
 endmodule
 
 /*
-Ví dụ: WIDTH = 16, FANIN = 4
+Example: WIDTH = 16, FANIN = 4
 
 data = 0010_0101_0000_0000
 mode = 0  → LZC
@@ -117,14 +119,14 @@ mode = 0  → LZC
 1. leading_count_tree
    target = data = 0010_0101_0000_0000
 
-2. Root chia thành 4 group, mỗi group 4 bit
+2. Root splits data into 4 groups of 4 bits
 
    G0 = data[15:12] = 0010
    G1 = data[11:8]  = 0101
    G2 = data[7:4]   = 0000
    G3 = data[3:0]   = 0000
 
-3. Mỗi group là LEAF vì:
+3. Each group is a LEAF because:
    WIDTH = 4 <= FANIN = 4
 
    G0 = 0010
@@ -144,15 +146,15 @@ mode = 0  → LZC
         valid = 0
 
 4. Root priority:
-   
-   G0 → valid = 1  → chọn G0
-   G1 → không xét
-   G2 → không xét
-   G3 → không xét
+
+   G0 → valid = 1  → select G0
+   G1 → ignored
+   G2 → ignored
+   G3 → ignored
 
 5. Global position:
 
-   G0 bắt đầu tại bit 12
+   G0 starts at bit 12
 
    position = 12 + local_position
             = 12 + 1
@@ -164,7 +166,7 @@ mode = 0  → LZC
          = 16 - 1 - 13
          = 2
 
-7. Kết quả:
+7. Result:
 
    data = 0010_0101_0000_0000
    LZC  = 2
