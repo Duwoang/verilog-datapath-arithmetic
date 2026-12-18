@@ -1,10 +1,12 @@
 # Project Verification Status
 
-> Verified with **Verilator 5.020** (`--assert`) via `make lint && make regress`: **18 / 18 PASS**, **0 lint warnings**, **5 / 5 mutants caught** ([results/lint.log](results/lint.log), [results/summary.log](results/summary.log), [results/mutation_check.log](results/mutation_check.log)).
+> Verified with **Verilator 5.020** (`--assert`) via `make lint && make regress`: **19 / 19 PASS**, **0 lint warnings**, **7 / 7 mutants caught** ([results/lint.log](results/lint.log), [results/summary.log](results/summary.log), [results/mutation_check.log](results/mutation_check.log)).
 >
-> Also re-run with **Icarus Verilog 12** (`bash scripts/run_all.sh`): **18 / 18 PASS**.
+> Also re-run with **Icarus Verilog 13.0** (`bash scripts/run_all.sh`): **19 / 19 PASS**.
 >
-> Quartus 18.1 Analysis & Synthesis (Cyclone V `5CSXFC6D6F31C6`): **18 / 18 PASS**, `0` latches, `0` Critical Warnings; adder `Fmax` and the carry-chain reference: [results/quartus_map_summary.md](results/quartus_map_summary.md).
+> - **FPGA (Quartus 18.1, Cyclone V `5CSXFC6D6F31C6`):** **19 / 19 PASS**, `0` latches, `0` Critical Warnings; adder/pipeline/multiplier `Fmax`: [results/quartus_map_summary.md](results/quartus_map_summary.md).
+> - **ASIC (Yosys 0.33 + OpenSTA 2.3.1, `sky130_fd_sc_hd` TT, pre-layout):** [results/asic_summary.md](results/asic_summary.md).
+> - **Coverage (Verilator `--coverage-line --coverage-toggle`):** [results/coverage_summary.md](results/coverage_summary.md).
 
 | ID | Module | Status | Evidence Log |
 | :--- | :--- | :--- | :--- |
@@ -13,6 +15,7 @@
 | 4.1.3 | `bka_addsub` | **PASS** | [results/4.1.3_Brent_Kung_Adder.log](results/4.1.3_Brent_Kung_Adder.log) |
 | 4.1.4 | `ksa_addsub` | **PASS** | [results/4.1.4_Kogge_Stone_Adder.log](results/4.1.4_Kogge_Stone_Adder.log) |
 | 4.1.5 | `csa_addsub` | **PASS** | [results/4.1.5_Carry_Save_Adder.log](results/4.1.5_Carry_Save_Adder.log) |
+| 4.1.6 | `ksa_addsub_pipe` | **PASS** | [results/4.1.6_Kogge_Stone_Pipelined.log](results/4.1.6_Kogge_Stone_Pipelined.log) |
 | 4.2.1 | `shift_add_multiplier` | **PASS** | [results/4.2.1_Sequential_Shift_Add.log](results/4.2.1_Sequential_Shift_Add.log) |
 | 4.2.2 | `booth_radix2` | **PASS** | [results/4.2.2_Sequential_Booth_Radix2.log](results/4.2.2_Sequential_Booth_Radix2.log) |
 | 4.2.3 | `booth_radix4` | **PASS** | [results/4.2.3_Sequential_Booth_Radix4.log](results/4.2.3_Sequential_Booth_Radix4.log) |

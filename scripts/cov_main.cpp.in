@@ -1,0 +1,18 @@
+// Template for scripts/coverage.sh: @TOP@ is replaced by the Verilated model name (V<tb top>).
+#include "verilated.h"
+#include "verilated_cov.h"
+#include "@TOP@.h"
+
+int main(int argc, char** argv) {
+    const std::unique_ptr<VerilatedContext> ctx{new VerilatedContext};
+    ctx->commandArgs(argc, argv);
+    const std::unique_ptr<@TOP@> top{new @TOP@{ctx.get()}};
+    while (!ctx->gotFinish()) {
+        top->eval();
+        if (!top->eventsPending()) break;
+        ctx->time(top->nextTimeSlot());
+    }
+    top->final();
+    ctx->coveragep()->write("coverage.dat"); // Verilator 5.020 --binary does not write this by itself
+    return 0;
+}

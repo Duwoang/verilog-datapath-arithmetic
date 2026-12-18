@@ -1,0 +1,5 @@
+EXH_W8: 524288 vectors (streaming + bubbles), latency=2 edges, 0 mismatches
+W10_RAND: 57344 vectors, 0 mismatches
+W32_STREAM: 17513 vectors (CUT=3 & CUT=2), 0 mismatches
+ALL TESTS PASSED
+- 4.1.Adder_Subtractor/4.1.6.Kogge_Stone_Pipelined/4.1.6.Kogge_Stone_Pipelined_tb.sv:422: Verilog $finish

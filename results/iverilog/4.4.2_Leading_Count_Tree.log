@@ -1,0 +1,8 @@
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module leading_count_tree declared here: 4.4.Parameterized_Combinational_Datapath/4.4.2.Leading_Count_Tree/4.4.2.Leading_Count_Tree.sv:67
+       :   -- module msb_priority_encoder_tree declared here: 4.4.Parameterized_Combinational_Datapath/4.4.2.Leading_Count_Tree/4.4.2.Leading_Count_Tree.sv:1
+EXH_W8_W10: 2560 vectors, 0 mismatches
+ALL TESTS PASSED
+4.4.Parameterized_Combinational_Datapath/4.4.2.Leading_Count_Tree/4.4.2.Leading_Count_Tree_tb.sv:116: $finish called at 2560000 (1ps)

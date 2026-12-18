@@ -4,6 +4,7 @@ Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
 [PASS] 4.1.3_Brent_Kung_Adder
 [PASS] 4.1.4_Kogge_Stone_Adder
 [PASS] 4.1.5_Carry_Save_Adder
+[PASS] 4.1.6_Kogge_Stone_Pipelined
 [PASS] 4.2.1_Sequential_Shift_Add
 [PASS] 4.2.2_Sequential_Booth_Radix2
 [PASS] 4.2.3_Sequential_Booth_Radix4
@@ -17,4 +18,4 @@ Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
 [PASS] 4.4.1_Leading_Count_Linear
 [PASS] 4.4.2_Leading_Count_Tree
 [PASS] 4.4.3_Pop_Count
-=== Regression Summary: PASS=18 FAIL=0 ===
+=== Regression Summary: PASS=19 FAIL=0 ===

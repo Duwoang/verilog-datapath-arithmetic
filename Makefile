@@ -3,7 +3,7 @@ VFLAGS    := --binary --timing --assert -Wno-TIMESCALEMOD -Wno-DECLFILENAME -Wno
 LINTFLAGS := --lint-only -Wall -Wno-DECLFILENAME -Wno-UNOPTFLAT
 RESULTS   := results
 
-.PHONY: all lint regress trace clean
+.PHONY: all lint regress trace cov clean
 
 all: regress
 
@@ -13,6 +13,7 @@ LINT_SRCS := \
 	4.1.Adder_Subtractor/4.1.3.Brent_Kung_Adder/4.1.3.Brent_Kung_Adder.sv \
 	4.1.Adder_Subtractor/4.1.4.Kogge_Stone_Adder/4.1.4.Kogge_Stone_Adder.sv \
 	4.1.Adder_Subtractor/4.1.5.Carry_Save_Adder/4.1.5.Carry_Save_Adder.v \
+	4.1.Adder_Subtractor/4.1.6.Kogge_Stone_Pipelined/4.1.6.Kogge_Stone_Pipelined.sv \
 	4.2.Multiplier/4.2.1.Sequential_Shift_Add/4.2.1.Sequential_Shift_Add.v \
 	4.2.Multiplier/4.2.2.Sequential_Booth_Radix_2/4.2.2.Sequential_Booth_Radix_2.v \
 	4.2.Multiplier/4.2.3.Sequential_Booth_Radix_4/4.2.3.Sequential_Booth_Radix_4.v \
@@ -37,7 +38,7 @@ lint:
 	done; \
 	warn_cnt=$$(grep -c "^%Warning" $(RESULTS)/lint.log || true); \
 	err_cnt=$$(grep -c "^%Error" $(RESULTS)/lint.log || true); \
-	echo "=== Lint Result: $$warn_cnt warnings, $$err_cnt errors (18 RTL files, verilator exit status=$$rc) ===" | tee -a $(RESULTS)/lint.log; \
+	echo "=== Lint Result: $$warn_cnt warnings, $$err_cnt errors (19 RTL files, verilator exit status=$$rc) ===" | tee -a $(RESULTS)/lint.log; \
 	if [ $$rc -ne 0 ] || [ $$warn_cnt -ne 0 ] || [ $$err_cnt -ne 0 ]; then exit 1; fi
 
 define RUN_VERILATOR
@@ -64,6 +65,7 @@ regress:
 	$(call RUN_VERILATOR,4.1.3_Brent_Kung_Adder,tb_bka_addsub,4.1.Adder_Subtractor/4.1.3.Brent_Kung_Adder/4.1.3.Brent_Kung_Adder.sv,4.1.Adder_Subtractor/4.1.3.Brent_Kung_Adder/4.1.3.Brent_Kung_Adder_tb.sv)
 	$(call RUN_VERILATOR,4.1.4_Kogge_Stone_Adder,tb_ksa_addsub,4.1.Adder_Subtractor/4.1.4.Kogge_Stone_Adder/4.1.4.Kogge_Stone_Adder.sv,4.1.Adder_Subtractor/4.1.4.Kogge_Stone_Adder/4.1.4.Kogge_Stone_Adder_tb.sv)
 	$(call RUN_VERILATOR,4.1.5_Carry_Save_Adder,tb_csa_addsub,4.1.Adder_Subtractor/4.1.5.Carry_Save_Adder/4.1.5.Carry_Save_Adder.v,4.1.Adder_Subtractor/4.1.5.Carry_Save_Adder/4.1.5.Carry_Save_Adder_tb.v)
+	$(call RUN_VERILATOR,4.1.6_Kogge_Stone_Pipelined,tb_ksa_addsub_pipe,4.1.Adder_Subtractor/4.1.6.Kogge_Stone_Pipelined/4.1.6.Kogge_Stone_Pipelined.sv,4.1.Adder_Subtractor/4.1.6.Kogge_Stone_Pipelined/4.1.6.Kogge_Stone_Pipelined_tb.sv)
 	$(call RUN_VERILATOR,4.2.1_Sequential_Shift_Add,tb_shift_add_multiplier,4.2.Multiplier/4.2.1.Sequential_Shift_Add/4.2.1.Sequential_Shift_Add.v,4.2.Multiplier/4.2.1.Sequential_Shift_Add/4.2.1.Sequential_Shift_Add_tb.v)
 	$(call RUN_VERILATOR,4.2.2_Sequential_Booth_Radix2,tb_booth_radix2,4.2.Multiplier/4.2.2.Sequential_Booth_Radix_2/4.2.2.Sequential_Booth_Radix_2.v,4.2.Multiplier/4.2.2.Sequential_Booth_Radix_2/4.2.2.Sequential_Booth_Radix_2_tb.v)
 	$(call RUN_VERILATOR,4.2.3_Sequential_Booth_Radix4,tb_booth_radix4,4.2.Multiplier/4.2.3.Sequential_Booth_Radix_4/4.2.3.Sequential_Booth_Radix_4.v,4.2.Multiplier/4.2.3.Sequential_Booth_Radix_4/4.2.3.Sequential_Booth_Radix_4_tb.v)
@@ -93,6 +95,12 @@ trace:
 		4.3.Divider/4.3.3.SRT_Radix_2_Divider/4.3.3.SRT_Radix_2_Divider.v \
 		4.3.Divider/4.3.4.SRT_Radix_4_Divider/4.3.4.SRT_Radix_4_Divider.v > /tmp/vobj_trace/build.log 2>&1 && \
 	/tmp/vobj_trace/Vtrace_seq
+
+cov:
+	@bash scripts/coverage.sh booth_radix4 tb_booth_radix4 4.2.Multiplier/4.2.3.Sequential_Booth_Radix_4/4.2.3.Sequential_Booth_Radix_4.v 4.2.Multiplier/4.2.3.Sequential_Booth_Radix_4/4.2.3.Sequential_Booth_Radix_4_tb.v
+	@bash scripts/coverage.sh srt_radix4_divider tb_srt_radix4_divider 4.3.Divider/4.3.4.SRT_Radix_4_Divider/4.3.4.SRT_Radix_4_Divider.v 4.3.Divider/4.3.4.SRT_Radix_4_Divider/4.3.4.SRT_Radix_4_Divider_tb.v
+	@bash scripts/coverage.sh leading_count_tree tb_leading_count_tree 4.4.Parameterized_Combinational_Datapath/4.4.2.Leading_Count_Tree/4.4.2.Leading_Count_Tree.sv 4.4.Parameterized_Combinational_Datapath/4.4.2.Leading_Count_Tree/4.4.2.Leading_Count_Tree_tb.sv
+	@bash scripts/coverage.sh ksa_addsub tb_ksa_addsub 4.1.Adder_Subtractor/4.1.4.Kogge_Stone_Adder/4.1.4.Kogge_Stone_Adder.sv 4.1.Adder_Subtractor/4.1.4.Kogge_Stone_Adder/4.1.4.Kogge_Stone_Adder_tb.sv
 
 clean:
 	@rm -rf /tmp/vobj_* $(RESULTS)

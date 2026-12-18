@@ -47,6 +47,7 @@ run_iverilog "4.1.2_Carry_Look_Ahead_Adder" "" "4.1.Adder_Subtractor/4.1.2.Carry
 run_iverilog "4.1.3_Brent_Kung_Adder"       "" "4.1.Adder_Subtractor/4.1.3.Brent_Kung_Adder/4.1.3.Brent_Kung_Adder.sv"            "4.1.Adder_Subtractor/4.1.3.Brent_Kung_Adder/4.1.3.Brent_Kung_Adder_tb.sv"
 run_iverilog "4.1.4_Kogge_Stone_Adder"      "" "4.1.Adder_Subtractor/4.1.4.Kogge_Stone_Adder/4.1.4.Kogge_Stone_Adder.sv"          "4.1.Adder_Subtractor/4.1.4.Kogge_Stone_Adder/4.1.4.Kogge_Stone_Adder_tb.sv"
 run_iverilog "4.1.5_Carry_Save_Adder"       "" "4.1.Adder_Subtractor/4.1.5.Carry_Save_Adder/4.1.5.Carry_Save_Adder.v"             "4.1.Adder_Subtractor/4.1.5.Carry_Save_Adder/4.1.5.Carry_Save_Adder_tb.v"
+run_iverilog "4.1.6_Kogge_Stone_Pipelined"  "" "4.1.Adder_Subtractor/4.1.6.Kogge_Stone_Pipelined/4.1.6.Kogge_Stone_Pipelined.sv" "4.1.Adder_Subtractor/4.1.6.Kogge_Stone_Pipelined/4.1.6.Kogge_Stone_Pipelined_tb.sv"
 
 # 4.2 Multiplier
 run_iverilog "4.2.1_Sequential_Shift_Add"    "" "4.2.Multiplier/4.2.1.Sequential_Shift_Add/4.2.1.Sequential_Shift_Add.v"         "4.2.Multiplier/4.2.1.Sequential_Shift_Add/4.2.1.Sequential_Shift_Add_tb.v"

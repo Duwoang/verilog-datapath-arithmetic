@@ -1,0 +1,149 @@
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module brent_kung_adder declared here: 4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:93
+       :   -- module csa_3to2 declared here: 4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:17
+       :   -- module csa_reduce_tree declared here: 4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:30
+       :   -- module popcount_lut declared here: 4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:1
+       :   -- module popcount_lut_csa declared here: 4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:209
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[1023:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:203: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'carry[11:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[9:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[9:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:232: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data[9:0]').
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count.sv:203: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'carry[4:0]').
+EXH_W10: 1024 vectors, 0 mismatches
+========================================
+ALL TESTS PASSED
+WIDTH    = 1024
+LUT_BITS = 8
+TESTS    = 1000 random + directed
+========================================
+4.4.Parameterized_Combinational_Datapath/4.4.3.Pop_Count/4.4.3.Pop_Count_tb.sv:151: $finish called at 4074000 (1ps)

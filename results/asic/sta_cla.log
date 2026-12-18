@@ -1,0 +1,44 @@
+OpenSTA 2.3.1 4f13a213e1 Copyright (c) 2021, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Startpoint: _1368_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _1329_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _1368_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   2.153    2.153 ^ _1368_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.842    2.995 v _0698_/X (sky130_fd_sc_hd__xnor3_1)
+   0.935    3.931 ^ _0832_/Y (sky130_fd_sc_hd__nor4_1)
+   0.288    4.219 v _0930_/Y (sky130_fd_sc_hd__nand2_1)
+   0.337    4.556 ^ _1299_/Y (sky130_fd_sc_hd__nor4_1)
+   0.080    4.636 v _1301_/Y (sky130_fd_sc_hd__a221oi_1)
+   0.087    4.723 ^ _1313_/Y (sky130_fd_sc_hd__nand4_1)
+   0.080    4.802 v _1318_/Y (sky130_fd_sc_hd__nor3_1)
+   0.128    4.931 v _1327_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.177    5.108 v _1328_/X (sky130_fd_sc_hd__and3_1)
+   0.003    5.111 v _1329_/D (sky130_fd_sc_hd__dfxtp_1)
+            5.111   data arrival time
+
+   3.000    3.000   clock clk (rise edge)
+   0.000    3.000   clock network delay (ideal)
+   0.000    3.000   clock reconvergence pessimism
+            3.000 ^ _1329_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.116    2.884   library setup time
+            2.884   data required time
+-----------------------------------------------------------
+            2.884   data required time
+           -5.111   data arrival time
+-----------------------------------------------------------
+           -2.228   slack (VIOLATED)
+
+
+worst slack -2.228
+tns -56.337

@@ -18,6 +18,18 @@ module tb_radix4_dadda_multiplier;
         .result(result)
     );
 
+    reg  [31:0] a32, b32;
+    reg         as32, bs32;
+    wire [63:0] res32;
+
+    radix4_dadda_multiplier #(.WIDTH(32)) DUT32 (
+        .a(a32),
+        .b(b32),
+        .a_signed(as32),
+        .b_signed(bs32),
+        .result(res32)
+    );
+
     task check;
         input integer id;
         input [WIDTH-1:0] ta, tb;
@@ -81,7 +93,50 @@ module tb_radix4_dadda_multiplier;
         end
 
         if (errors == 0) begin
+            // W=32 directed corner cases + 10,000 random vectors across all 4 modes
+            begin : RAND_W32
+                integer k, seed;
+                reg signed [64:0] ea32, eb32, exp32;
+                reg [31:0] ca [0:5];
+                reg [31:0] cb [0:5];
+                reg [1:0]  cm [0:5];
+                ca[0] = 32'hFFFFFFFF; cb[0] = 32'hFFFFFFFF; cm[0] = 2'b00;
+                ca[1] = 32'h80000000; cb[1] = 32'h80000000; cm[1] = 2'b11;
+                ca[2] = 32'h80000000; cb[2] = 32'hFFFFFFFF; cm[2] = 2'b11;
+                ca[3] = 32'h80000000; cb[3] = 32'hFFFFFFFF; cm[3] = 2'b10;
+                ca[4] = 32'hFFFFFFFF; cb[4] = 32'h80000000; cm[4] = 2'b01;
+                ca[5] = 32'd0;        cb[5] = 32'h12345678; cm[5] = 2'b00;
+                for (k = 0; k < 6; k = k + 1) begin
+                    a32 = ca[k]; b32 = cb[k]; as32 = cm[k][1]; bs32 = cm[k][0];
+                    #1;
+                    ea32  = as32 ? $signed({{33{a32[31]}}, a32}) : $signed({33'd0, a32});
+                    eb32  = bs32 ? $signed({{33{b32[31]}}, b32}) : $signed({33'd0, b32});
+                    exp32 = ea32 * eb32;
+                    if (res32 !== exp32[63:0]) begin
+                        $display("W32 CORNER FAIL k=%0d got=%h exp=%h", k, res32, exp32[63:0]);
+                        errors = errors + 1;
+                    end
+                end
+                seed = 32'hCAFEBABE;
+                for (k = 0; k < 10000; k = k + 1) begin
+                    a32 = $random(seed); b32 = $random(seed);
+                    as32 = k[0]; bs32 = k[1];
+                    #1;
+                    ea32  = as32 ? $signed({{33{a32[31]}}, a32}) : $signed({33'd0, a32});
+                    eb32  = bs32 ? $signed({{33{b32[31]}}, b32}) : $signed({33'd0, b32});
+                    exp32 = ea32 * eb32;
+                    if (res32 !== exp32[63:0]) begin
+                        if (errors < 10)
+                            $display("W32 RAND FAIL k=%0d got=%h exp=%h", k, res32, exp32[63:0]);
+                        errors = errors + 1;
+                    end
+                end
+            end
+        end
+
+        if (errors == 0) begin
             $display("EXH_W8: 262144 vectors, 0 mismatches");
+            $display("RAND_W32: 10006 vectors, 0 mismatches");
             $display("ALL TESTS PASSED");
         end
         else

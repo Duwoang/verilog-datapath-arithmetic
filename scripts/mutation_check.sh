@@ -60,11 +60,23 @@ run_mutant "4.1.5_CSA_cout_single_bit" \
     "4.1.Adder_Subtractor/4.1.5.Carry_Save_Adder/4.1.5.Carry_Save_Adder_tb.v" \
     's/(|result\[WIDTH+1:WIDTH\])/result[WIDTH]/'
 
+run_mutant "4.1.6_KSA_pipe_valid_not_delayed" \
+    "tb_ksa_addsub_pipe" \
+    "4.1.Adder_Subtractor/4.1.6.Kogge_Stone_Pipelined/4.1.6.Kogge_Stone_Pipelined.sv" \
+    "4.1.Adder_Subtractor/4.1.6.Kogge_Stone_Pipelined/4.1.6.Kogge_Stone_Pipelined_tb.sv" \
+    's/always @(posedge clk or posedge rst) if (rst) valid_out <= 1'\''b0; else valid_out <= valid_in;/always @(*) valid_out = valid_in;/'
+
 run_mutant "4.2.2_Booth_R2_sub_flip" \
     "tb_booth_radix2" \
     "4.2.Multiplier/4.2.2.Sequential_Booth_Radix_2/4.2.2.Sequential_Booth_Radix_2.v" \
     "4.2.Multiplier/4.2.2.Sequential_Booth_Radix_2/4.2.2.Sequential_Booth_Radix_2_tb.v" \
     's/2'\''b01:   A_next = A_reg + M_reg;/2'\''b01:   A_next = A_reg - M_reg;/'
+
+run_mutant "4.2.5_Dadda_fa_carry_drop" \
+    "tb_radix4_dadda_multiplier" \
+    "4.2.Multiplier/4.2.5.Parallel_Radix_4_Dadda/4.2.5.Parallel_Radix_4_Dadda.v" \
+    "4.2.Multiplier/4.2.5.Parallel_Radix_4_Dadda/4.2.5.Parallel_Radix_4_Dadda_tb.v" \
+    's/wire c_w8_s0_c9_0 = (pp\[0\]\[9\] & pp\[1\]\[9\]) | (pp\[0\]\[9\] & pp\[2\]\[9\]) | (pp\[1\]\[9\] & pp\[2\]\[9\]);/wire c_w8_s0_c9_0 = 1'\''b0;/'
 
 run_mutant "4.3.1_Restoring_sign_flip" \
     "tb_restoring_divider" \

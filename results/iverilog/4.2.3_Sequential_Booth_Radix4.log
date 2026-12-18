@@ -1,0 +1,15 @@
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module booth_radix4 declared here: 4.2.Multiplier/4.2.3.Sequential_Booth_Radix_4/4.2.3.Sequential_Booth_Radix_4.v:18
+PASS [Case 1]: 13 * 11 = 143 (0x008f)
+PASS [Case 2]: 255 * 255 = 65025 (0xfe01)
+PASS [Case 3]: 0 * 123 = 0 (0x0000)
+PASS [Case 4]: -12 * 9 = -108 (0xff94)
+PASS [Case 5]: -15 * -10 = 150 (0x0096)
+PASS [Case 6]: -128 * 2 = -256 (0xff00)
+PASS [Case 7]: -7 * 200 = -1400 (0xfa88)
+PASS [Case 8]: 200 * -3 = -600 (0xfda8)
+EXH_W8: 262144 vectors, 0 mismatches
+ALL TESTS PASSED
+4.2.Multiplier/4.2.3.Sequential_Booth_Radix_4/4.2.3.Sequential_Booth_Radix_4_tb.v:121: $finish called at 18350660000 (1ps)
