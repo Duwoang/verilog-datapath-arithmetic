@@ -1,0 +1,16 @@
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module full_adder declared here: 4.1.Adder_Subtractor/4.1.1.Ripple_Carry_Adder/4.1.1.Ripple_Carry_Adder.v:4
+       :   -- module rca_addsub declared here: 4.1.Adder_Subtractor/4.1.1.Ripple_Carry_Adder/4.1.1.Ripple_Carry_Adder.v:27
+CASE 1 : PASS
+CASE 2 : PASS
+CASE 3 : PASS
+CASE 4 : PASS
+CASE 5 : PASS
+CASE 6 : PASS
+CASE 7 : PASS
+CASE 8 : PASS
+EXH_W8: 524288 vectors, 0 mismatches
+ALL TESTS PASSED
+4.1.Adder_Subtractor/4.1.1.Ripple_Carry_Adder/4.1.1.Ripple_Carry_Adder_tb.v:152: $finish called at 524296000 (1ps)

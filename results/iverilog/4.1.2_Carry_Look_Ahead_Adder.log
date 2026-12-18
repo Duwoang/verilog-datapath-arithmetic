@@ -1,0 +1,15 @@
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module cla_addsub declared here: 4.1.Adder_Subtractor/4.1.2.Carry_Look_Ahead_Adder/4.1.2.Carry_Look_Ahead_Adder.v:14
+CASE 1 : PASS
+CASE 2 : PASS
+CASE 3 : PASS
+CASE 4 : PASS
+CASE 5 : PASS
+CASE 6 : PASS
+CASE 7 : PASS
+CASE 8 : PASS
+EXH_W8: 524288 vectors, 0 mismatches
+ALL TESTS PASSED
+4.1.Adder_Subtractor/4.1.2.Carry_Look_Ahead_Adder/4.1.2.Carry_Look_Ahead_Adder_tb.v:150: $finish called at 524296000 (1ps)

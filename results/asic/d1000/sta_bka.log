@@ -1,0 +1,46 @@
+OpenSTA 2.3.1 4f13a213e1 Copyright (c) 2021, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Startpoint: _870_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _831_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _870_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   2.079    2.079 ^ _870_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.300    2.379 v _460_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.398    2.777 v _461_/X (sky130_fd_sc_hd__or2_2)
+   0.112    2.889 ^ _463_/Y (sky130_fd_sc_hd__nand2_1)
+   0.123    3.012 v _477_/Y (sky130_fd_sc_hd__nand4_1)
+   0.217    3.229 ^ _511_/Y (sky130_fd_sc_hd__nor2_2)
+   0.095    3.323 v _777_/Y (sky130_fd_sc_hd__o21ai_2)
+   0.131    3.454 ^ _795_/Y (sky130_fd_sc_hd__a21oi_2)
+   0.093    3.548 v _803_/Y (sky130_fd_sc_hd__o21bai_1)
+   0.177    3.724 ^ _804_/Y (sky130_fd_sc_hd__a21oi_2)
+   0.077    3.802 v _827_/Y (sky130_fd_sc_hd__o21bai_1)
+   0.111    3.912 ^ _830_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.003    3.916 ^ _831_/D (sky130_fd_sc_hd__dfxtp_1)
+            3.916   data arrival time
+
+   3.000    3.000   clock clk (rise edge)
+   0.000    3.000   clock network delay (ideal)
+   0.000    3.000   clock reconvergence pessimism
+            3.000 ^ _831_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.071    2.929   library setup time
+            2.929   data required time
+-----------------------------------------------------------
+            2.929   data required time
+           -3.916   data arrival time
+-----------------------------------------------------------
+           -0.987   slack (VIOLATED)
+
+
+worst slack -0.987
+tns -25.539

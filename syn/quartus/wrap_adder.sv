@@ -3,7 +3,8 @@
 
 module wrap_adder #(
     parameter int WIDTH = 32,
-    parameter int ARCH  = 0   // 0: rca, 1: cla, 2: bka, 3: ksa, 4: behavioral `+` reference
+    parameter int ARCH  = 0,  // 0: rca, 1: cla, 2: bka, 3: ksa, 4: behavioral `+`, 5: ksa_pipe
+    parameter int CUT   = $clog2(WIDTH) / 2
 )(
     input  logic             clk,
     input  logic [WIDTH-1:0] a, b,
@@ -74,7 +75,7 @@ module wrap_adder #(
                 .borrow   (borrow_w),
                 .overflow (overflow_w)
             );
-        end else begin : GEN_BEH
+        end else if (ARCH == 4) begin : GEN_BEH
             // Reference: WIDTH-bit add written with `+` so Quartus can map it to the
             // dedicated carry chain; extension bits and flags use the same equations
             // as bka_addsub / ksa_addsub, so all outputs match the four DUTs.
@@ -94,6 +95,23 @@ module wrap_adder #(
                 borrow_w   = ctrl_r & ~a_signed_r & ~b_signed_r & ~c_w;
                 overflow_w = a_signed_r & b_signed_r & (c_w1 ^ c_w);
             end
+        end else begin : GEN_KSA_PIPE
+            logic unused_valid_out;
+            ksa_addsub_pipe #(.WIDTH(WIDTH), .CUT(CUT)) dut (
+                .clk       (clk),
+                .rst       (1'b0),
+                .valid_in  (1'b1),
+                .a         (a_r),
+                .b         (b_r),
+                .ctrl      (ctrl_r),
+                .a_signed  (a_signed_r),
+                .b_signed  (b_signed_r),
+                .result    (result_w),
+                .cout      (cout_w),
+                .borrow    (borrow_w),
+                .overflow  (overflow_w),
+                .valid_out (unused_valid_out)
+            );
         end
     endgenerate
 

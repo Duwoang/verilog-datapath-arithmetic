@@ -7,5 +7,6 @@ PASS [Case 6]: -128 * 2 = -256 (0xff00)
 PASS [Case 7]: -7 * 200 = -1400 (0xfa88)
 PASS [Case 8]: 200 * -3 = -600 (0xfda8)
 EXH_W8: 262144 vectors, 0 mismatches
+RAND_W32: 10006 vectors, 0 mismatches
 ALL TESTS PASSED
-- 4.2.Multiplier/4.2.5.Parallel_Radix_4_Dadda/4.2.5.Parallel_Radix_4_Dadda_tb.v:90: Verilog $finish
+- 4.2.Multiplier/4.2.5.Parallel_Radix_4_Dadda/4.2.5.Parallel_Radix_4_Dadda_tb.v:145: Verilog $finish

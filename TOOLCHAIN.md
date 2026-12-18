@@ -2,14 +2,19 @@
 
 ## Verified Environment
 
-- **OS:** Ubuntu on WSL2 (Windows host)
-- **Primary Simulator & Linter:** Verilator `5.020` (`make lint`, `make regress`)
+- **OS:** Ubuntu 24.04.5 LTS on WSL2 (Windows host)
+- **Primary Simulator & Linter:** Verilator `5.020 2024-01-01 rev (Debian 5.020-1)` (`make lint`, `make regress`)
   - Simulation flags: `--binary --timing --assert -Wno-TIMESCALEMOD -Wno-DECLFILENAME -Wno-UNOPTFLAT`
   - Note: `--assert` ensures SystemVerilog immediate `assert` statements are never silently ignored (in addition, all testbenches use explicit `if (...) $fatal(1, ...)` checks).
   - Lint flags: `--lint-only -Wall -Wno-DECLFILENAME -Wno-UNOPTFLAT`
-- **Secondary Simulator:** Icarus Verilog `12` (`bash scripts/run_all.sh`)
+  - Coverage: `--coverage-line --coverage-toggle` via `scripts/coverage.sh` + `verilator_coverage --annotate`
+- **Secondary Simulator:** Icarus Verilog `13.0 (stable) (v13_0)` (`bash scripts/run_all.sh`)
   - Flags: `-g2012 -Wall` (plus `-pRECURSIVE_MOD_LIMIT=20` for `4.4.3.Pop_Count.sv`)
-  - Runtime: about 7 minutes (the exhaustive `W=10` prefix-adder sweeps dominate); `make regress` takes about 2 minutes.
+  - Runtime: about 7 minutes (the exhaustive `W=10` prefix-adder sweeps dominate); `make regress` takes about 4.5 minutes.
+- **ASIC Pre-Layout Synthesis & STA (WSL2):**
+  - Synthesis: `Yosys 0.33 (git sha1 2584903a060)` (`bash syn/asic/run_yosys.sh`)
+  - Static Timing Analysis: `OpenSTA 2.3.1` (`sta -exit syn/asic/sta_adder.tcl`)
+  - Standard-Cell Library (outside repo, `~/pdk/`): `sky130_fd_sc_hd__tt_025C_1v80.lib` (TT / 25 °C / 1.8 V, Apache-2.0 License), downloaded `2026-12-17` from <https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/master/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib>, SHA-256: `ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9`
 - **FPGA Synthesis & Timing (Windows host):** Intel Quartus Prime `18.1.0 Build 625 09/12/2018 SJ Lite Edition` (`C:\intelFPGA_lite\18.1\quartus\bin64\quartus_sh.exe`)
   - Target device: Cyclone V `5CSXFC6D6F31C6` (DE10-Standard)
   - Synthesis batch (`syn/quartus/work/`): `quartus_sh -t ..\run_map.tcl` (`VERILOG_INPUT_VERSION SYSTEMVERILOG_2005`)

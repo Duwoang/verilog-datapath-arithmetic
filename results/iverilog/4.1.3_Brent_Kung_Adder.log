@@ -1,0 +1,20 @@
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module bka_addsub declared here: 4.1.Adder_Subtractor/4.1.3.Brent_Kung_Adder/4.1.3.Brent_Kung_Adder.sv:13
+CASE 1 : PASS
+CASE 2 : PASS
+CASE 3 : PASS
+CASE 4 : PASS
+CASE 5 : PASS
+CASE 6 : PASS
+CASE 7 : PASS
+CASE 8 : PASS
+CASE 9 : PASS
+CASE 10 : PASS
+CASE 11 : PASS
+CASE 12 : PASS
+EXH_W8: 524288 vectors, 0 mismatches
+EXH_W10: 8388608 vectors, 0 mismatches
+ALL TESTS PASSED
+4.1.Adder_Subtractor/4.1.3.Brent_Kung_Adder/4.1.3.Brent_Kung_Adder_tb.sv:189: $finish called at 8912908000 (1ps)

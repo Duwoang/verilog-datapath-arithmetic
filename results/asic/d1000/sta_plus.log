@@ -1,0 +1,45 @@
+OpenSTA 2.3.1 4f13a213e1 Copyright (c) 2021, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Startpoint: _754_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _715_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _754_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   1.520    1.520 ^ _754_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.291    1.811 v _539_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.368    2.178 v _546_/X (sky130_fd_sc_hd__or2_2)
+   0.136    2.314 v _553_/Y (sky130_fd_sc_hd__a21boi_0)
+   0.122    2.436 v _554_/X (sky130_fd_sc_hd__o21a_1)
+   0.276    2.712 ^ _564_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.092    2.804 v _565_/Y (sky130_fd_sc_hd__a21oi_4)
+   0.172    2.976 ^ _572_/Y (sky130_fd_sc_hd__o21bai_4)
+   0.110    3.086 v _626_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.166    3.252 ^ _628_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.084    3.337 v _630_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.003    3.340 v _715_/D (sky130_fd_sc_hd__dfxtp_1)
+            3.340   data arrival time
+
+   3.000    3.000   clock clk (rise edge)
+   0.000    3.000   clock network delay (ideal)
+   0.000    3.000   clock reconvergence pessimism
+            3.000 ^ _715_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.121    2.879   library setup time
+            2.879   data required time
+-----------------------------------------------------------
+            2.879   data required time
+           -3.340   data arrival time
+-----------------------------------------------------------
+           -0.461   slack (VIOLATED)
+
+
+worst slack -0.461
+tns -5.785

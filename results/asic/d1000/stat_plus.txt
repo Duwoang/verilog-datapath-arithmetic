@@ -1,0 +1,62 @@
+
+14. Printing statistics.
+
+=== wrap_adder ===
+
+   Number of wires:                360
+   Number of wire bits:            582
+   Number of public wires:          21
+   Number of public wire bits:     243
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                480
+     sky130_fd_sc_hd__a21boi_0       5
+     sky130_fd_sc_hd__a21boi_1       1
+     sky130_fd_sc_hd__a21boi_2       2
+     sky130_fd_sc_hd__a21o_1         1
+     sky130_fd_sc_hd__a21o_4         1
+     sky130_fd_sc_hd__a21oi_1       23
+     sky130_fd_sc_hd__a21oi_2        3
+     sky130_fd_sc_hd__a21oi_4        1
+     sky130_fd_sc_hd__a22oi_1        1
+     sky130_fd_sc_hd__a31o_2         1
+     sky130_fd_sc_hd__a31oi_1        1
+     sky130_fd_sc_hd__a31oi_2        1
+     sky130_fd_sc_hd__and3_1         1
+     sky130_fd_sc_hd__buf_6          1
+     sky130_fd_sc_hd__buf_8          1
+     sky130_fd_sc_hd__dfxtp_1      104
+     sky130_fd_sc_hd__inv_1         59
+     sky130_fd_sc_hd__inv_8          1
+     sky130_fd_sc_hd__lpflow_inputiso0n_1      4
+     sky130_fd_sc_hd__lpflow_inputiso0p_1      1
+     sky130_fd_sc_hd__maj3_1         1
+     sky130_fd_sc_hd__mux2i_1        2
+     sky130_fd_sc_hd__nand2_1      103
+     sky130_fd_sc_hd__nand2_2        1
+     sky130_fd_sc_hd__nand2b_1       1
+     sky130_fd_sc_hd__nand3_1       25
+     sky130_fd_sc_hd__nand3_2        1
+     sky130_fd_sc_hd__nand3b_1       4
+     sky130_fd_sc_hd__nand3b_2       1
+     sky130_fd_sc_hd__nand4_1       10
+     sky130_fd_sc_hd__nor2_1        25
+     sky130_fd_sc_hd__nor2_2         1
+     sky130_fd_sc_hd__nor3_2         1
+     sky130_fd_sc_hd__nor3b_1        1
+     sky130_fd_sc_hd__nor4_1         1
+     sky130_fd_sc_hd__o211ai_1       1
+     sky130_fd_sc_hd__o21a_1         5
+     sky130_fd_sc_hd__o21ai_0       10
+     sky130_fd_sc_hd__o21ai_2        3
+     sky130_fd_sc_hd__o21bai_1       4
+     sky130_fd_sc_hd__o21bai_4       1
+     sky130_fd_sc_hd__o221ai_1       2
+     sky130_fd_sc_hd__or2_1          1
+     sky130_fd_sc_hd__or2_2          1
+     sky130_fd_sc_hd__xnor2_1       27
+     sky130_fd_sc_hd__xor2_1        34
+
+   Chip area for module '\wrap_adder': 4189.017600
+

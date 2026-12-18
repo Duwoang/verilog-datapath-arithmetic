@@ -8,6 +8,7 @@ Parameterized `WIDTH`-bit adders/subtractors supporting all 4 signed/unsigned op
 - **4.1.3 `bka_addsub`**: Brent-Kung parallel prefix tree driving `result[WIDTH+1:0]`.
 - **4.1.4 `ksa_addsub`**: Kogge-Stone parallel prefix tree driving `result[WIDTH+1:0]`.
 - **4.1.5 `csa_addsub`**: 3-operand Carry-Save stage + correction + behavioral final CPA (`+`). `cout = |result[WIDTH+1:WIDTH]` because a 3-operand sum can exceed `2^(WIDTH+1)`.
+- **4.1.6 `ksa_addsub_pipe`**: 2-stage pipelined Kogge-Stone adder/subtractor (`CUT` prefix stages in stage 1, remainder + carry/sum/flags in stage 2; 1 op/cycle throughput, latency 2 clock edges). Uses `valid_in`/`valid_out` without `ready` because the fixed-latency pipeline never stalls and accepts a new operation every cycle (no backpressure needed); only `valid_out` resets on active-high `rst`.
 
 ## Sources & AI Note
 See [Sources & AI Assistance](../README.md#sources--ai-assistance) in the main README.

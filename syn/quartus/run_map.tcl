@@ -17,6 +17,7 @@ set modules {
     {bka_addsub                bka_addsub                "../../../4.1.Adder_Subtractor/4.1.3.Brent_Kung_Adder/4.1.3.Brent_Kung_Adder.sv"                            SYSTEMVERILOG_FILE 32}
     {ksa_addsub                ksa_addsub                "../../../4.1.Adder_Subtractor/4.1.4.Kogge_Stone_Adder/4.1.4.Kogge_Stone_Adder.sv"                          SYSTEMVERILOG_FILE 32}
     {csa_addsub                csa_addsub                "../../../4.1.Adder_Subtractor/4.1.5.Carry_Save_Adder/4.1.5.Carry_Save_Adder.v"                             VERILOG_FILE       32}
+    {ksa_addsub_pipe           ksa_addsub_pipe           "../../../4.1.Adder_Subtractor/4.1.6.Kogge_Stone_Pipelined/4.1.6.Kogge_Stone_Pipelined.sv"              SYSTEMVERILOG_FILE 32}
     {shift_add_multiplier      shift_add_multiplier      "../../../4.2.Multiplier/4.2.1.Sequential_Shift_Add/4.2.1.Sequential_Shift_Add.v"                           VERILOG_FILE       32}
     {booth_radix2              booth_radix2              "../../../4.2.Multiplier/4.2.2.Sequential_Booth_Radix_2/4.2.2.Sequential_Booth_Radix_2.v"                   VERILOG_FILE       32}
     {booth_radix4              booth_radix4              "../../../4.2.Multiplier/4.2.3.Sequential_Booth_Radix_4/4.2.3.Sequential_Booth_Radix_4.v"                   VERILOG_FILE       32}

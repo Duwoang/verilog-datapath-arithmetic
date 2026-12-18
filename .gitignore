@@ -53,3 +53,8 @@ desktop.ini
 
 # Python
 __pycache__/
+
+# ASIC large intermediate netlists/logs (keep stat/sta/summary reports)
+results/asic/**/net_*.v
+results/asic/**/yosys_*.log
+results/coverage/*/coverage.dat
