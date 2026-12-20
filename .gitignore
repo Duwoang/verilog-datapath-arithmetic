@@ -58,3 +58,6 @@ __pycache__/
 results/asic/**/net_*.v
 results/asic/**/yosys_*.log
 results/coverage/*/coverage.dat
+
+# Keep archived Quartus evidence summaries in results/quartus/
+!results/quartus/*.summary

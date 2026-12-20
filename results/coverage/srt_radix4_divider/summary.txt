@@ -1,2 +1,2 @@
-Total coverage (112/117) 95.00%
+Total coverage (113/117) 96.00%
 See lines with '%00' in /mnt/d/Dev/PROJECT/verilog-datapath-arithmetic/results/coverage/srt_radix4_divider

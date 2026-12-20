@@ -1,2 +1,2 @@
-Total coverage (48/51) 94.00%
+Total coverage (49/51) 96.00%
 See lines with '%00' in /mnt/d/Dev/PROJECT/verilog-datapath-arithmetic/results/coverage/booth_radix4

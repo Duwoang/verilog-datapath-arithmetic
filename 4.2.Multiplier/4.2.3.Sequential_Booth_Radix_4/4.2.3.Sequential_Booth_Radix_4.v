@@ -31,9 +31,11 @@ module booth_radix4 #(
     reg signed [WIDTH+1:0] M_reg, A_reg;
     reg        [WIDTH+1:0] Q_reg;
     reg                    Qm1;
-    reg        [WIDTH-1:0] count;
+    localparam integer     CNT_W        = $clog2(WIDTH / 2 + 2);
+    localparam integer     LAST_CNT_INT = WIDTH / 2;
+    localparam [CNT_W-1:0] LAST_CNT     = LAST_CNT_INT[CNT_W-1:0];
+    reg        [CNT_W-1:0] count;
     reg                    result_sign;
-    localparam [WIDTH-1:0] LAST_CNT = WIDTH / 2;
 
     wire [WIDTH:0] a_ext = a_signed ? {a[WIDTH-1], a} : {1'b0, a};
     wire [WIDTH:0] b_ext = b_signed ? {b[WIDTH-1], b} : {1'b0, b};

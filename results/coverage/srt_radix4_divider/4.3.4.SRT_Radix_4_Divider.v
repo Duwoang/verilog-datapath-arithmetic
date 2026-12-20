@@ -30,10 +30,12 @@
  000001     reg        [WIDTH-1:0] d_norm;
  066048     reg        [WIDTH+1:0] a_reg;
 %000000     reg        [5:0]       norm_shift;
-%000000     reg        [WIDTH-1:0] count;
+            localparam integer     CNT_W        = $clog2(WIDTH / 2 + 2);
+            localparam integer     LAST_CNT_INT = WIDTH / 2;
+            localparam [CNT_W-1:0] LAST_CNT     = LAST_CNT_INT[CNT_W-1:0];
+ 522251     reg        [CNT_W-1:0] count;
  000005     reg                    q_sign, r_sign;
  522252     reg                    running;
-            localparam [WIDTH-1:0] LAST_CNT = WIDTH / 2;
         
  000012     wire [WIDTH-1:0] a_mag = (a_signed && a[WIDTH-1]) ? (~a + 1'b1) : a;
  002048     wire [WIDTH-1:0] b_mag = (b_signed && b[WIDTH-1]) ? (~b + 1'b1) : b;

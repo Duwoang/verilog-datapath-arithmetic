@@ -32,9 +32,11 @@
  557558     reg signed [WIDTH+1:0] M_reg, A_reg;
  672786     reg        [WIDTH+1:0] Q_reg;
  590866     reg                    Qm1;
-%000000     reg        [WIDTH-1:0] count;
+            localparam integer     CNT_W        = $clog2(WIDTH / 2 + 2);
+            localparam integer     LAST_CNT_INT = WIDTH / 2;
+            localparam [CNT_W-1:0] LAST_CNT     = LAST_CNT_INT[CNT_W-1:0];
+ 524303     reg        [CNT_W-1:0] count;
  001028     reg                    result_sign;
-            localparam [WIDTH-1:0] LAST_CNT = WIDTH / 2;
         
  000005     wire [WIDTH:0] a_ext = a_signed ? {a[WIDTH-1], a} : {1'b0, a};
  001027     wire [WIDTH:0] b_ext = b_signed ? {b[WIDTH-1], b} : {1'b0, b};
