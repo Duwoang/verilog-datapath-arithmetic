@@ -15,6 +15,7 @@ See [Sources & AI Assistance](../README.md#sources--ai-assistance) in the main R
 
 ## Architecture & Timing Diagrams
 ![Sequential Booth Radix-2 Datapath](../docs/diagrams/booth_r2_datapath.svg)
+![Dadda Reduction Tree W=8](../docs/diagrams/dadda_tree_w8.svg)
 ![Sequential Multiplier & Divider Waveforms](../docs/diagrams/seq_waveforms.svg)
 
 ## Run & Logs

@@ -75,6 +75,7 @@ ASIC times are register-to-register and include the wrapper flip-flops' clock-to
 
 - [8-bit Brent-Kung vs Kogge-Stone prefix trees](docs/diagrams/bka_vs_ksa_w8.svg)
 - [Booth radix-2 datapath](docs/diagrams/booth_r2_datapath.svg)
+- [Dadda reduction tree (`W=8`)](docs/diagrams/dadda_tree_w8.svg)
 - [SRT radix-4 digit selection](docs/diagrams/srt_r4_digit_selection.svg)
 - [Leading-count tree](docs/diagrams/lzc_tree_w16.svg)
 - [Sequential `start` → `done` waveforms](docs/diagrams/seq_waveforms.svg)

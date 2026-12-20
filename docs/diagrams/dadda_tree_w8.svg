@@ -1,0 +1,333 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="685" viewBox="0 0 980 685">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>
+<rect width="980" height="685" fill="#ffffff"/>
+<text x="30.0" y="32.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Dadda reduction tree dot diagram  (W = 8, radix-4 Booth, 5 rows -&gt; 2 rows)</text>
+<text x="30.0" y="52.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">Matches scripts/gen_dadda.py exactly: 3 stages (4 -&gt; 3 -&gt; 2), 27 FA + 3 HA, zero same-stage dependencies.</text>
+<text x="165.0" y="82.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">bit column</text>
+<text x="928.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">0</text>
+<text x="882.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">1</text>
+<text x="836.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">2</text>
+<text x="790.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">3</text>
+<text x="744.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">4</text>
+<text x="698.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">5</text>
+<text x="652.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">6</text>
+<text x="606.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">7</text>
+<text x="560.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">8</text>
+<text x="514.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">9</text>
+<text x="468.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">10</text>
+<text x="422.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">11</text>
+<text x="376.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">12</text>
+<text x="330.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">13</text>
+<text x="284.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">14</text>
+<text x="238.0" y="82.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">15</text>
+<polyline points="181.0,92.0 944.0,92.0" fill="none" stroke="#c8c8c8" stroke-width="1.0"/>
+<text x="165.0" y="137.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Input (5 rows)</text>
+<text x="165.0" y="155.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1f5fa8" text-anchor="end" xml:space="preserve">Stage 1 -&gt; max 4</text>
+<text x="165.0" y="171.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">7 FA, 1 HA</text>
+<rect x="551.5" y="106.5" width="17.0" height="34.0" rx="8" ry="8" fill="#f8fbff" stroke="#1f5fa8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="505.5" y="106.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="459.5" y="106.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="413.5" y="106.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="367.5" y="106.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="321.5" y="106.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="275.5" y="106.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="229.5" y="106.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<circle cx="928.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="882.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="836.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="836.0" cy="132.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="790.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="790.0" cy="132.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="744.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="744.0" cy="132.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="744.0" cy="149.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="698.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="698.0" cy="132.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="698.0" cy="149.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="652.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="652.0" cy="132.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="652.0" cy="149.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="652.0" cy="166.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="606.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="606.0" cy="132.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="606.0" cy="149.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="606.0" cy="166.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="560.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="560.0" cy="132.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="560.0" cy="149.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="560.0" cy="166.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="560.0" cy="183.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="514.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="514.0" cy="132.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="514.0" cy="149.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="514.0" cy="166.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="514.0" cy="183.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="468.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="468.0" cy="132.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="468.0" cy="149.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="468.0" cy="166.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="468.0" cy="183.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="422.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="422.0" cy="132.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="422.0" cy="149.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="422.0" cy="166.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="422.0" cy="183.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="376.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="376.0" cy="132.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="376.0" cy="149.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="376.0" cy="166.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="376.0" cy="183.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="330.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="330.0" cy="132.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="330.0" cy="149.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="330.0" cy="166.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="330.0" cy="183.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="284.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="284.0" cy="132.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="284.0" cy="149.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="284.0" cy="166.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="284.0" cy="183.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="238.0" cy="115.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="238.0" cy="132.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="238.0" cy="149.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="238.0" cy="166.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="238.0" cy="183.0" r="4.4" fill="#1a1a1a"/>
+<text x="165.0" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">height</text>
+<text x="928.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">1</text>
+<text x="882.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">1</text>
+<text x="836.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="790.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="744.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">3</text>
+<text x="698.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">3</text>
+<text x="652.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">4</text>
+<text x="606.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">4</text>
+<text x="560.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">5</text>
+<text x="514.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">5</text>
+<text x="468.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">5</text>
+<text x="422.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">5</text>
+<text x="376.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">5</text>
+<text x="330.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">5</text>
+<text x="284.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">5</text>
+<text x="238.0" y="206.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">5</text>
+<polyline points="30.0,220.0 944.0,220.0" fill="none" stroke="#c8c8c8" stroke-width="0.8"/>
+<text x="165.0" y="271.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="end" xml:space="preserve">After stage 1 (&lt;=4)</text>
+<text x="165.0" y="289.5" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1f5fa8" text-anchor="end" xml:space="preserve">Stage 2 -&gt; max 3</text>
+<text x="165.0" y="305.5" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">9 FA, 1 HA</text>
+<rect x="643.5" y="249.5" width="17.0" height="34.0" rx="8" ry="8" fill="#f8fbff" stroke="#1f5fa8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="597.5" y="249.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="551.5" y="249.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="505.5" y="249.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="459.5" y="249.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="413.5" y="249.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="367.5" y="249.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="321.5" y="249.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="275.5" y="249.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="229.5" y="249.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<circle cx="928.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="882.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="836.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="836.0" cy="275.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="790.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="790.0" cy="275.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="744.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="744.0" cy="275.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="744.0" cy="292.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="698.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="698.0" cy="275.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="698.0" cy="292.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="652.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="652.0" cy="275.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="652.0" cy="292.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="652.0" cy="309.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="606.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="606.0" cy="275.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="606.0" cy="292.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="606.0" cy="309.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="560.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="560.0" cy="275.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="560.0" cy="292.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="560.0" cy="309.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="514.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="514.0" cy="275.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="514.0" cy="292.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="514.0" cy="309.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="468.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="468.0" cy="275.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="468.0" cy="292.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="468.0" cy="309.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="422.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="422.0" cy="275.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="422.0" cy="292.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="422.0" cy="309.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="376.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="376.0" cy="275.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="376.0" cy="292.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="376.0" cy="309.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="330.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="330.0" cy="275.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="330.0" cy="292.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="330.0" cy="309.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="284.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="284.0" cy="275.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="284.0" cy="292.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="284.0" cy="309.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="238.0" cy="258.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="238.0" cy="275.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="238.0" cy="292.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="238.0" cy="309.0" r="4.4" fill="#1f5fa8"/>
+<text x="165.0" y="332.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">height</text>
+<text x="928.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">1</text>
+<text x="882.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">1</text>
+<text x="836.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="790.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="744.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">3</text>
+<text x="698.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">3</text>
+<text x="652.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">4</text>
+<text x="606.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">4</text>
+<text x="560.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">4</text>
+<text x="514.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">4</text>
+<text x="468.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">4</text>
+<text x="422.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">4</text>
+<text x="376.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">4</text>
+<text x="330.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">4</text>
+<text x="284.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">4</text>
+<text x="238.0" y="332.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">4</text>
+<polyline points="30.0,346.0 944.0,346.0" fill="none" stroke="#c8c8c8" stroke-width="0.8"/>
+<text x="165.0" y="395.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="end" xml:space="preserve">After stage 2 (&lt;=3)</text>
+<text x="165.0" y="413.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1f5fa8" text-anchor="end" xml:space="preserve">Stage 3 -&gt; max 2</text>
+<text x="165.0" y="429.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">11 FA, 1 HA</text>
+<rect x="735.5" y="381.5" width="17.0" height="34.0" rx="8" ry="8" fill="#f8fbff" stroke="#1f5fa8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="689.5" y="381.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="643.5" y="381.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="597.5" y="381.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="551.5" y="381.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="505.5" y="381.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="459.5" y="381.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="413.5" y="381.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="367.5" y="381.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="321.5" y="381.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="275.5" y="381.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<rect x="229.5" y="381.5" width="17.0" height="51.0" rx="8" ry="8" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<circle cx="928.0" cy="390.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="882.0" cy="390.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="836.0" cy="390.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="836.0" cy="407.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="790.0" cy="390.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="790.0" cy="407.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="744.0" cy="390.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="744.0" cy="407.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="744.0" cy="424.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="698.0" cy="390.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="698.0" cy="407.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="698.0" cy="424.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="652.0" cy="390.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="652.0" cy="407.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="652.0" cy="424.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="606.0" cy="390.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="606.0" cy="407.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="606.0" cy="424.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="560.0" cy="390.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="560.0" cy="407.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="560.0" cy="424.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="514.0" cy="390.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="514.0" cy="407.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="514.0" cy="424.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="468.0" cy="390.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="468.0" cy="407.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="468.0" cy="424.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="422.0" cy="390.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="422.0" cy="407.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="422.0" cy="424.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="376.0" cy="390.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="376.0" cy="407.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="376.0" cy="424.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="330.0" cy="390.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="330.0" cy="407.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="330.0" cy="424.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="284.0" cy="390.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="284.0" cy="407.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="284.0" cy="424.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="238.0" cy="390.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="238.0" cy="407.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="238.0" cy="424.0" r="4.4" fill="#1f5fa8"/>
+<text x="165.0" y="447.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">height</text>
+<text x="928.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">1</text>
+<text x="882.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">1</text>
+<text x="836.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="790.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="744.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">3</text>
+<text x="698.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">3</text>
+<text x="652.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">3</text>
+<text x="606.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">3</text>
+<text x="560.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">3</text>
+<text x="514.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">3</text>
+<text x="468.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">3</text>
+<text x="422.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">3</text>
+<text x="376.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">3</text>
+<text x="330.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">3</text>
+<text x="284.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">3</text>
+<text x="238.0" y="447.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#1f5fa8" text-anchor="middle" xml:space="preserve">3</text>
+<polyline points="30.0,461.0 944.0,461.0" fill="none" stroke="#c8c8c8" stroke-width="0.8"/>
+<text x="165.0" y="513.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Final (2 rows)</text>
+<text x="165.0" y="530.5" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">dadda_row0 + row1</text>
+<circle cx="928.0" cy="510.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="882.0" cy="510.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="836.0" cy="510.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="836.0" cy="527.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="790.0" cy="510.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="790.0" cy="527.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="744.0" cy="510.0" r="4.4" fill="#1a1a1a"/>
+<circle cx="744.0" cy="527.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="698.0" cy="510.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="698.0" cy="527.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="652.0" cy="510.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="652.0" cy="527.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="606.0" cy="510.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="606.0" cy="527.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="560.0" cy="510.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="560.0" cy="527.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="514.0" cy="510.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="514.0" cy="527.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="468.0" cy="510.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="468.0" cy="527.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="422.0" cy="510.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="422.0" cy="527.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="376.0" cy="510.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="376.0" cy="527.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="330.0" cy="510.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="330.0" cy="527.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="284.0" cy="510.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="284.0" cy="527.0" r="4.4" fill="#1f5fa8"/>
+<circle cx="238.0" cy="510.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="238.0" cy="527.0" r="4.4" fill="#1f5fa8"/>
+<text x="165.0" y="550.0" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">height</text>
+<text x="928.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">1</text>
+<text x="882.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">1</text>
+<text x="836.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="790.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="744.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="698.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="652.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="606.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="560.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="514.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="468.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="422.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="376.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="330.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="284.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<text x="238.0" y="550.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="220.0" y="564.0" width="726.0" height="32.0" fill="#f4f4f4" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="583.0" y="583.9" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">16-bit Carry-Propagate Adder  (dadda_row0 + dadda_row1 -&gt; result[15:0])</text>
+<circle cx="60.0" cy="627.0" r="4.4" fill="#1a1a1a"/>
+<text x="72.0" y="631.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">original pp[r][c] bit</text>
+<circle cx="215.0" cy="627.0" r="4.4" fill="#1f5fa8"/>
+<text x="227.0" y="631.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">sum bit (same col)</text>
+<circle cx="365.0" cy="627.0" r="4.4" fill="#ffffff" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="377.0" y="631.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">carry bit (from col-1)</text>
+<rect x="535.0" y="617.0" width="18" height="20" rx="6" ry="6" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="1.2"/>
+<text x="561.0" y="631.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Full Adder (3 -&gt; 2)</text>
+<rect x="700.0" y="617.0" width="18" height="20" rx="6" ry="6" fill="#f8fbff" stroke="#1f5fa8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="726.0" y="631.0" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Half Adder (2 -&gt; 2)</text>
+<text x="30.0" y="666.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">Note: pp[r] has guaranteed 0s at col &lt; 2r (omitted). Carry out of col 15 is dropped (mod 2^16). In each stage, carries from col-1 wait untouched for the next stage.</text>
+</svg>
