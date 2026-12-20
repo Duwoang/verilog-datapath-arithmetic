@@ -1,155 +1,170 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" xmlns:c2pa="http://c2pa.org/manifest">
-<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>
-<rect width="1000" height="500" fill="#ffffff"/>
-<text x="30.0" y="30.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Parallel-prefix carry networks (W = 8)</text>
-<text x="273.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Brent–Kung  (bka_addsub)</text>
-<text x="90.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">bit</text>
-<text x="90.0" y="120.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">(p, g)</text>
-<text x="90.0" y="164.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">up 0</text>
-<text x="90.0" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">up 1</text>
-<text x="90.0" y="248.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">up 2</text>
-<text x="90.0" y="290.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">down 0</text>
-<text x="90.0" y="332.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">down 1</text>
-<text x="434.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">0</text>
-<rect x="428.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="434.0,122.0 434.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="434.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c1</text>
-<text x="388.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">1</text>
-<rect x="382.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="388.0,122.0 388.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="388.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c2</text>
-<text x="342.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">2</text>
-<rect x="336.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="342.0,122.0 342.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="342.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c3</text>
-<text x="296.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">3</text>
-<rect x="290.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="296.0,122.0 296.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="296.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c4</text>
-<text x="250.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">4</text>
-<rect x="244.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="250.0,122.0 250.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="250.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c5</text>
-<text x="204.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">5</text>
-<rect x="198.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="204.0,122.0 204.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="204.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c6</text>
-<text x="158.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">6</text>
-<rect x="152.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="158.0,122.0 158.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="158.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c7</text>
-<text x="112.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">7</text>
-<rect x="106.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="112.0,122.0 112.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="112.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c8</text>
-<polyline points="434.0,122.0 388.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="342.0,122.0 296.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="250.0,122.0 204.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="158.0,122.0 112.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="388.0,160.0 296.0,202.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="204.0,160.0 112.0,202.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="296.0,202.0 112.0,244.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="296.0,244.0 204.0,286.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="388.0,286.0 342.0,328.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="296.0,286.0 250.0,328.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="204.0,286.0 158.0,328.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<circle cx="388.0" cy="160.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="296.0" cy="160.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="204.0" cy="160.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="112.0" cy="160.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="296.0" cy="202.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="112.0" cy="202.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="112.0" cy="244.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="204.0" cy="286.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="342.0" cy="328.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="250.0" cy="328.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="158.0" cy="328.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="296.0" cy="244.0" r="2.6" fill="#1a1a1a"/>
-<circle cx="388.0" cy="286.0" r="2.6" fill="#1a1a1a"/>
-<circle cx="296.0" cy="286.0" r="2.6" fill="#1a1a1a"/>
-<text x="273.0" y="390.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">11 black cells  ·  5 prefix levels</text>
-<text x="773.0" y="60.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Kogge–Stone  (ksa_addsub)</text>
-<text x="590.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">bit</text>
-<text x="590.0" y="120.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">(p, g)</text>
-<text x="590.0" y="164.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">level 0</text>
-<text x="590.0" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">level 1</text>
-<text x="590.0" y="248.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#6b6b6b" text-anchor="end" xml:space="preserve">level 2</text>
-<text x="934.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">0</text>
-<rect x="928.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="934.0,122.0 934.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="934.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c1</text>
-<text x="888.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">1</text>
-<rect x="882.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="888.0,122.0 888.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="888.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c2</text>
-<text x="842.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">2</text>
-<rect x="836.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="842.0,122.0 842.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="842.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c3</text>
-<text x="796.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">3</text>
-<rect x="790.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="796.0,122.0 796.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="796.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c4</text>
-<text x="750.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">4</text>
-<rect x="744.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="750.0,122.0 750.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="750.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c5</text>
-<text x="704.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">5</text>
-<rect x="698.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="704.0,122.0 704.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="704.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c6</text>
-<text x="658.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">6</text>
-<rect x="652.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="658.0,122.0 658.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="658.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c7</text>
-<text x="612.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">7</text>
-<rect x="606.0" y="110.0" width="12.0" height="12.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<polyline points="612.0,122.0 612.0,344.0" fill="none" stroke="#9a9a9a" stroke-width="1.0"/>
-<text x="612.0" y="360.0" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">c8</text>
-<polyline points="934.0,122.0 888.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="888.0,122.0 842.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="842.0,122.0 796.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="796.0,122.0 750.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="750.0,122.0 704.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="704.0,122.0 658.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="658.0,122.0 612.0,160.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="934.0,160.0 842.0,202.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="888.0,160.0 796.0,202.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="842.0,160.0 750.0,202.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="796.0,160.0 704.0,202.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="750.0,160.0 658.0,202.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="704.0,160.0 612.0,202.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="934.0,202.0 750.0,244.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="888.0,202.0 704.0,244.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="842.0,202.0 658.0,244.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<polyline points="796.0,202.0 612.0,244.0" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
-<circle cx="888.0" cy="160.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="842.0" cy="160.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="796.0" cy="160.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="750.0" cy="160.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="704.0" cy="160.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="658.0" cy="160.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="612.0" cy="160.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="842.0" cy="202.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="796.0" cy="202.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="750.0" cy="202.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="704.0" cy="202.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="658.0" cy="202.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="612.0" cy="202.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="750.0" cy="244.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="704.0" cy="244.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="658.0" cy="244.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="612.0" cy="244.0" r="4.6" fill="#1a1a1a"/>
-<circle cx="934.0" cy="160.0" r="2.6" fill="#1a1a1a"/>
-<circle cx="934.0" cy="202.0" r="2.6" fill="#1a1a1a"/>
-<circle cx="888.0" cy="202.0" r="2.6" fill="#1a1a1a"/>
-<text x="773.0" y="390.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#6b6b6b" text-anchor="middle" xml:space="preserve">17 black cells  ·  3 prefix levels</text>
-<rect x="30.0" y="422.0" width="10.0" height="10.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
-<text x="48.0" y="432.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">pre-processing:  p = a XOR b′,  g = a AND b′,  b′ = b XOR ctrl</text>
-<circle cx="520.0" cy="427.0" r="4.6" fill="#1a1a1a"/>
-<text x="532.0" y="432.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">black cell:  (G, P) ∘ (G′, P′) = (G + P·G′,  P·P′)</text>
-<circle cx="520.0" cy="453.0" r="2.6" fill="#1a1a1a"/>
-<text x="532.0" y="458.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">tap from a pass-through wire</text>
-<text x="30.0" y="458.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start" xml:space="preserve">carry:  cᵢ₊₁ = Gᵢ:₀ + Pᵢ:₀·c₀,  c₀ = ctrl;   sum:  sᵢ = pᵢ XOR cᵢ</text>
-<text x="30.0" y="484.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#6b6b6b" text-anchor="start" xml:space="preserve">result[W+1:W] (sign/zero extension) is formed from the carry-out outside the prefix tree.</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5NDQ1MDc5MC04MDc0LTQxYWQtODVjMy1jYzFmMjIwMTJhYmUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaG2Wy02cpDw9ZTTqLfWzYXMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4YzdlODNmMi02MTYwLTRjZTItODI2NC05MGNhNjA5YWVjYTlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoEbyG19a09BAskC6AGa0OpAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgggrh5ynnypeLoHpLVRNYssE88Kk7PuSFjMsVZ4qH0HDmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaN+wCxn5fi6NDrs0nDBtEWkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIL+9KNgvKgklxS4JxWqD06iISngf09kYYBWYsazjZPJEZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUcxZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjk0NDUwNzkwLTgwNzQtNDFhZC04NWMzLWNjMWYyMjAxMmFiZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmRjYmEzOTJlLThjOTEtNDU5OC1hZWEyLWRlOTE2MWYyMTExZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCCuHnKefKl4ugektVE1iywTzwqTs+5IWMyxVniofQcOaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggfV48Gb78mQOlQooONs+ENUbbPKiZOhO3m7mNfCyp6ciiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggQao/zMovLZXNQ/SuQSNI18twvto7tIhSAxRQKd+LZU50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDH9ztEiOJNKrWCkkTlGzywAw3a5tuNeIjVnEWDix1rstblCQ5Ydr3eXGG53Nxayy17u28NAA6fFByudmq/ZXsE=</c2pa:manifest></metadata></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="446" viewBox="0 0 960 446">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1.2 L9.2,5 L0,8.8 z" fill="#0F172A"/></marker><marker id="arr_sub" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto-start-reverse"><path d="M0,1.2 L9.2,5 L0,8.8 z" fill="#475569"/></marker><marker id="arr_blue" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto-start-reverse"><path d="M0,1.2 L9.2,5 L0,8.8 z" fill="#1D4ED8"/></marker><marker id="arr_teal" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto-start-reverse"><path d="M0,1.2 L9.2,5 L0,8.8 z" fill="#0F766E"/></marker><marker id="arr_amber" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto-start-reverse"><path d="M0,1.2 L9.2,5 L0,8.8 z" fill="#B45309"/></marker></defs>
+<rect width="960" height="446" fill="#FFFFFF"/>
+<text x="28.0" y="28.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0F172A" text-anchor="start" xml:space="preserve">Parallel-Prefix Carry Networks (W = 8)</text>
+<text x="28.0" y="46.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="start" xml:space="preserve">Same RTL generate rules as 4.1.3 / 4.1.4</text>
+<polyline points="28.0,57.0 932.0,57.0" fill="none" stroke="#E2E8F0" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="28.0" y="70.0" width="448.0" height="316.0" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" rx="10.0" ry="10.0"/>
+<text x="44.0" y="92.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8" text-anchor="start" xml:space="preserve">(a)</text>
+<text x="277.5" y="92.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">Brent–Kung  (bka_addsub)</text>
+<rect x="40.0" y="147.0" width="424.0" height="38.0" fill="#F8FAFC" stroke="none" rx="4.0" ry="4.0"/>
+<rect x="40.0" y="227.0" width="424.0" height="38.0" fill="#F8FAFC" stroke="none" rx="4.0" ry="4.0"/>
+<rect x="40.0" y="307.0" width="424.0" height="38.0" fill="#F8FAFC" stroke="none" rx="4.0" ry="4.0"/>
+<text x="86.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#94A3B8" text-anchor="end" xml:space="preserve">bit</text>
+<text x="86.0" y="128.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" xml:space="preserve">(p,g)</text>
+<text x="86.0" y="169.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="end" xml:space="preserve">up 0</text>
+<text x="86.0" y="209.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="end" xml:space="preserve">up 1</text>
+<text x="86.0" y="249.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="end" xml:space="preserve">up 2</text>
+<text x="86.0" y="289.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="end" xml:space="preserve">dn 0</text>
+<text x="86.0" y="329.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="end" xml:space="preserve">dn 1</text>
+<text x="427.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">0</text>
+<rect x="421.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="427.0,129.5 427.0,339.0" fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="427.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" xml:space="preserve">c1</text>
+<text x="382.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="376.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="382.0,129.5 382.0,339.0" fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="382.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" xml:space="preserve">c2</text>
+<text x="337.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="331.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="337.0,129.5 337.0,339.0" fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="337.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" xml:space="preserve">c3</text>
+<text x="292.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">3</text>
+<rect x="286.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="292.0,129.5 292.0,339.0" fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="292.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" xml:space="preserve">c4</text>
+<text x="247.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">4</text>
+<rect x="241.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="247.0,129.5 247.0,339.0" fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="247.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" xml:space="preserve">c5</text>
+<text x="202.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">5</text>
+<rect x="196.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="202.0,129.5 202.0,339.0" fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="202.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" xml:space="preserve">c6</text>
+<text x="157.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">6</text>
+<rect x="151.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="157.0,129.5 157.0,339.0" fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="157.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" xml:space="preserve">c7</text>
+<text x="112.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">7</text>
+<rect x="106.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="112.0,129.5 112.0,339.0" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="112.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="600" fill="#1D4ED8" text-anchor="middle" xml:space="preserve">c8</text>
+<polyline points="337.0,129.5 292.0,166.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="247.0,129.5 202.0,166.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="157.0,129.5 112.0,166.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="202.0,166.0 112.0,206.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="292.0,246.0 202.0,286.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="382.0,286.0 337.0,326.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="292.0,286.0 247.0,326.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="202.0,286.0 157.0,326.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="427.0,129.5 382.0,166.0" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="382.0,166.0 292.0,206.0" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="292.0,206.0 112.0,246.0" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="292.0" cy="246.0" r="2.6" fill="#475569"/>
+<circle cx="382.0" cy="286.0" r="2.6" fill="#475569"/>
+<circle cx="292.0" cy="286.0" r="2.6" fill="#475569"/>
+<circle cx="382.0" cy="166.0" r="5.2" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.1"/>
+<circle cx="292.0" cy="166.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="202.0" cy="166.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="112.0" cy="166.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="292.0" cy="206.0" r="5.2" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.1"/>
+<circle cx="112.0" cy="206.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="112.0" cy="246.0" r="5.2" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.1"/>
+<circle cx="202.0" cy="286.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="337.0" cy="326.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="247.0" cy="326.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="157.0" cy="326.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="203.8" y="361.0" width="131.3" height="18.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0" rx="9.0" ry="9.0"/>
+<text x="269.5" y="373.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle" xml:space="preserve">11 cells  ·  5 levels</text>
+<rect x="484.0" y="70.0" width="448.0" height="316.0" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0" rx="10.0" ry="10.0"/>
+<text x="500.0" y="92.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8" text-anchor="start" xml:space="preserve">(b)</text>
+<text x="733.5" y="92.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">Kogge–Stone  (ksa_addsub)</text>
+<rect x="496.0" y="147.0" width="424.0" height="38.0" fill="#F8FAFC" stroke="none" rx="4.0" ry="4.0"/>
+<rect x="496.0" y="227.0" width="424.0" height="38.0" fill="#F8FAFC" stroke="none" rx="4.0" ry="4.0"/>
+<text x="542.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#94A3B8" text-anchor="end" xml:space="preserve">bit</text>
+<text x="542.0" y="128.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" xml:space="preserve">(p,g)</text>
+<text x="542.0" y="169.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="end" xml:space="preserve">lvl 0</text>
+<text x="542.0" y="209.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="end" xml:space="preserve">lvl 1</text>
+<text x="542.0" y="249.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#475569" text-anchor="end" xml:space="preserve">lvl 2</text>
+<text x="883.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">0</text>
+<rect x="877.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="883.0,129.5 883.0,339.0" fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="883.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" xml:space="preserve">c1</text>
+<text x="838.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="832.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="838.0,129.5 838.0,339.0" fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="838.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" xml:space="preserve">c2</text>
+<text x="793.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="787.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="793.0,129.5 793.0,339.0" fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="793.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" xml:space="preserve">c3</text>
+<text x="748.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">3</text>
+<rect x="742.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="748.0,129.5 748.0,339.0" fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="748.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" xml:space="preserve">c4</text>
+<text x="703.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">4</text>
+<rect x="697.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="703.0,129.5 703.0,339.0" fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="703.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" xml:space="preserve">c5</text>
+<text x="658.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">5</text>
+<rect x="652.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="658.0,129.5 658.0,339.0" fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="658.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" xml:space="preserve">c6</text>
+<text x="613.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">6</text>
+<rect x="607.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="613.0,129.5 613.0,339.0" fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="613.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" xml:space="preserve">c7</text>
+<text x="568.0" y="112.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle" xml:space="preserve">7</text>
+<rect x="562.5" y="118.5" width="11.0" height="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<polyline points="568.0,129.5 568.0,339.0" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="568.0" y="354.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="600" fill="#1D4ED8" text-anchor="middle" xml:space="preserve">c8</text>
+<polyline points="838.0,129.5 793.0,166.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="793.0,129.5 748.0,166.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="748.0,129.5 703.0,166.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="703.0,129.5 658.0,166.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="658.0,129.5 613.0,166.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="613.0,129.5 568.0,166.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="883.0,166.0 793.0,206.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="793.0,166.0 703.0,206.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="748.0,166.0 658.0,206.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="703.0,166.0 613.0,206.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="658.0,166.0 568.0,206.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="883.0,206.0 703.0,246.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="838.0,206.0 658.0,246.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="793.0,206.0 613.0,246.0" fill="none" stroke="#475569" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="883.0,129.5 838.0,166.0" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="838.0,166.0 748.0,206.0" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="748.0,206.0 568.0,246.0" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="883.0" cy="166.0" r="2.6" fill="#475569"/>
+<circle cx="883.0" cy="206.0" r="2.6" fill="#475569"/>
+<circle cx="838.0" cy="206.0" r="2.6" fill="#475569"/>
+<circle cx="838.0" cy="166.0" r="5.2" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.1"/>
+<circle cx="793.0" cy="166.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="748.0" cy="166.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="703.0" cy="166.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="658.0" cy="166.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="613.0" cy="166.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="568.0" cy="166.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="793.0" cy="206.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="748.0" cy="206.0" r="5.2" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.1"/>
+<circle cx="703.0" cy="206.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="658.0" cy="206.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="613.0" cy="206.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="568.0" cy="206.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="703.0" cy="246.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="658.0" cy="246.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="613.0" cy="246.0" r="4.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="568.0" cy="246.0" r="5.2" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.1"/>
+<rect x="659.9" y="361.0" width="131.3" height="18.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.0" rx="9.0" ry="9.0"/>
+<text x="725.5" y="373.6" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1D4ED8" text-anchor="middle" xml:space="preserve">17 cells  ·  3 levels</text>
+<rect x="36.0" y="410.0" width="10.0" height="10.0" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" rx="2.0" ry="2.0"/>
+<text x="53.0" y="419.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="start" xml:space="preserve">p,g = a⊕b′, a·b′</text>
+<circle cx="210.0" cy="415.0" r="4.6" fill="#0F172A"/>
+<text x="221.0" y="419.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="start" xml:space="preserve">black cell (G+P·G′, P·P′)</text>
+<circle cx="418.0" cy="415.0" r="2.6" fill="#475569"/>
+<text x="429.0" y="419.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="start" xml:space="preserve">wire tap</text>
+<polyline points="516.0,415.0 540.0,415.0" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="540.0" cy="415.0" r="4.0" fill="#1D4ED8"/>
+<text x="550.0" y="419.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#1D4ED8" text-anchor="start" xml:space="preserve">c8 path</text>
+<text x="932.0" y="419.0" font-family="'JetBrains Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="normal" fill="#94A3B8" text-anchor="end" xml:space="preserve">c0 = ctrl  ·  si = pi ⊕ ci</text>
+</svg>
