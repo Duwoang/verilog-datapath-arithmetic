@@ -16,5 +16,6 @@ verilator --cc --exe --build -j 0 --timing --assert -Wno-TIMESCALEMOD -Wno-DECLF
 
 (cd "$W" && ./obj/V"$TOP" > sim.log 2>&1)
 grep -q "ALL TESTS PASSED" "$W/sim.log" || { echo "[FAIL] $NAME: testbench did not pass"; exit 1; }
-verilator_coverage --annotate "$OUT" --annotate-min 1 "$W/coverage.dat" | tee "$OUT/summary.txt"
+# run from the repo root so the summary prints a relative path, not a local absolute one
+(cd "$ROOT" && verilator_coverage --annotate "results/coverage/$NAME" --annotate-min 1 "$W/coverage.dat") | tee "$OUT/summary.txt"
 cp "$W/coverage.dat" "$OUT/"
