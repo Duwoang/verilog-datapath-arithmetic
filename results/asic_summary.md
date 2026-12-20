@@ -1,6 +1,8 @@
 # ASIC Synthesis & Static Timing Summary (`sky130_fd_sc_hd`)
 
 > **Scope & Limitations:** All numbers below are **pre-layout, sky130 HD TT (`25 °C`, `1.80 V`), with no wire parasitics** (zero-wireload model, ideal clock). Behavioral `+` is synthesized by Yosys `techmap` (not a commercial DesignWare-style adder). This is not timing sign-off.
+>
+> **How to read "Crit. Path Delay":** it is `PERIOD - slack`, i.e. the whole register-to-register path, so it includes the wrapper flip-flop's clock-to-Q (about `1.0-1.8 ns` here, larger when the flop drives more gates) and its setup time (about `0.1 ns`). The adder logic alone is shorter; compare architectures by the same wrapper, not as absolute adder delays.
 
 - **Tools:** Yosys `0.33` + OpenSTA `2.3.1`
 - **Library:** `sky130_fd_sc_hd__tt_025C_1v80.lib` (see [syn/asic/README.md](../syn/asic/README.md) for URL & SHA-256)
@@ -10,7 +12,7 @@
 
 ## 1. 32-bit Adders — Area-First (`D=5000 ps`, default `abc -D 5000`)
 
-At `D=5000 ps`, Yosys `abc` optimizes for area and drops speed-oriented structure (`+` maps to a ripple chain at `14.120 ns`; `ksa` shrinks to `3,475.83 µm²`). Note that in Yosys `0.33`, default `&nf -D 1000` without `-constr`/`-script` produces the exact same area-minimal netlist because `buffer; upsize; dnsize` do not run.
+**This table is not an architecture comparison.** At `D=5000 ps`, Yosys `abc` optimizes for area and drops speed-oriented structure (the `ksa_addsub` critical path in `sta_ksa.log` is a chain of `maj3` cells, i.e. a ripple; `+` also becomes a ripple chain at `14.120 ns`; `ksa` shrinks to `3,475.83 µm²`). Note that in Yosys `0.33`, default `&nf -D 1000` without `-constr`/`-script` produces the exact same area-minimal netlist because `buffer; upsize; dnsize` do not run.
 
 | Adder (`W=32`) | Area (`µm²`) | Cells | Flops | Slack @ `3 ns` | Crit. Path Delay | Target (`3 ns`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |

@@ -34,7 +34,8 @@ run_mutant() {
     fi
 
     if verilator $VFLAGS --Mdir "$obj_dir" --top-module "$top" "$mut_rtl" "$ROOT_DIR/$tb" > "$TMP_DIR/${name}_build.log" 2>&1; then
-        if "$obj_dir/V${top}" > "$TMP_DIR/${name}_sim.log" 2>&1 && grep -q "ALL TESTS PASSED" "$TMP_DIR/${name}_sim.log"; then
+        # outer 2>/dev/null hides the shell's "Aborted" notice when $fatal aborts the sim
+        if { "$obj_dir/V${top}" > "$TMP_DIR/${name}_sim.log" 2>&1; } 2>/dev/null && grep -q "ALL TESTS PASSED" "$TMP_DIR/${name}_sim.log"; then
             echo "[ESCAPED] $name (mutant passed unexpectedly)" | tee -a "$LOG_FILE"
             return 1
         else
