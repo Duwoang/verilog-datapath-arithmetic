@@ -1,0 +1,24 @@
+# Lint + regression (19 testbenches) from a clean checkout on every push. ubuntu-24.04 ships Verilator 5.020, the version used locally.
+# Quartus, Yosys / OpenSTA, coverage and mutation checks are not part of CI.
+name: ci
+on: [push, pull_request]
+jobs:
+  regress:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Verilator
+        run: sudo apt-get update && sudo apt-get install -y verilator make g++
+      - name: Show tool version
+        run: verilator --version
+      - name: Lint
+        run: make lint
+      - name: Regression
+        run: make regress
+      - name: Keep logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: results/*.log
+          if-no-files-found: ignore
