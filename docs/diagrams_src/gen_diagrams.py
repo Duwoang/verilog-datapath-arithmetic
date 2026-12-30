@@ -67,10 +67,9 @@ def booth_r2():
     f.text(583, ry + 22, "Qm1", size=11, weight="600", color=AMBER)
     f.text(583, ry + 39, "1 bit", size=9.5, mono=True, color=SUB)
 
-    # Shift-right visual indicator right underneath the register bar (white halo clears |b| wire)
-    f.span_arrow(276, 594, ry + rh + 16, "", color=SUB, size=9.5, marker="arr_sub", above=False)
-    f.rect(334, ry + rh + 18, 200, 15, fill="#FFFFFF", stroke=None, collide=False)
-    f.text(434, ry + rh + 29, ">>> 1  (arithmetic shift right)", size=9.0, color=SUB, weight="600", collide=False)
+    # Shift-right visual indicator right underneath the register bar (kept left of the |b| wire)
+    f.line([(300, ry + rh + 16), (456, ry + rh + 16)], arrow=True, color=SUB, marker="arr_sub", name="shift")
+    f.text(378, ry + rh + 32, ">>> 1", size=9.5, mono=True, color=SUB, weight="600")
     f.clk_tri(272, ry + rh, size=5.5, side="bottom", color=BLUE)
     f.text(285, ry + rh - 5, "clk", size=8.0, anchor="start", mono=True, color=MUTED, collide=False)
 
@@ -368,7 +367,7 @@ def seq_waveforms():
     n_cyc = 12
     f = Fig(960, 412)
     f.header("Sequential Handshake Latency  (W = 8)",
-             "Measured via Verilator trace_seq.sv (a = 171, b = 3, unsigned)  ·  C0 captures start")
+             "Verilator trace  ·  start sampled at C0  →  done sampled at the arrow tip")
 
     xl, x0, dx = 34, 240, 52
     xe = x0 + n_cyc * dx - 10
@@ -424,7 +423,7 @@ def seq_waveforms():
 
         # Inline span arrow inside the idle window showing exact cycle count
         if k in (0, 2, 6):
-            f.span_arrow(x_c0, xd - 2, y - 1, f"{lat} cycles", color=col, size=9,
+            f.span_arrow(x_c0, xd + dx, y - 1, f"{lat} cycles", color=col, size=9,
                          marker=mk, above=True)
 
         f.badge(xe + 38, y, FORMULA.get(name, "W+1"),

@@ -2,7 +2,7 @@
 
 Parameterized Verilog / SystemVerilog RTL for 19 classic arithmetic blocks (adders, multipliers, dividers, leading-count / popcount), each with a self-checking testbench. The focus is on showing that every block is correct, and on comparing architectures with real tools: Quartus on a Cyclone V FPGA and a pre-layout Yosys + OpenSTA flow on the open `sky130` standard-cell library.
 
-Author: **DungHoang**, Electronics & Telecommunications student at HCMUT. Self-study project for digital IC front-end (RTL) design; not a course assignment.
+Author: **DungHoang**, Electronics & Telecommunications student at HCMUT. Self-study project for digital IC front-end (RTL) design; not a course assignment. Companion projects: [digital-p1-rtl-cpu9](https://github.com/Duwoang/digital-p1-rtl-cpu9) (9-bit CPU), [digital-p2-uart-fifo-ip](https://github.com/Duwoang/digital-p2-uart-fifo-ip) (UART IP, verification), [digital-p3-apb3-timer-pwm](https://github.com/Duwoang/digital-p3-apb3-timer-pwm) (bus peripheral, timing constraints and STA).
 
 ## At a Glance
 
@@ -39,7 +39,7 @@ ASIC times are register-to-register and include the wrapper flip-flops' clock-to
 - **Reset:** sequential blocks (`4.1.6`, `4.2.1`–`4.2.3`, `4.3.1`–`4.3.4`) use an active-high asynchronous reset `rst`; in `4.1.6` only `valid_out` is reset.
 - **Handshake (`start` / `done`):** a 1-cycle `start` pulse latches the inputs; `done` stays `1` until the next `start`; `start` during an operation restarts it.
 - **Pipelined adder (`4.1.6`):** one operation per cycle, latency 2 cycles, `valid_in` / `valid_out`, no backpressure (a fixed-latency pipeline never stalls).
-- **Latency of the `start` / `done` blocks** (cycles from the `start` edge to `done`):
+- **Latency of the `start` / `done` blocks** (cycles from the clock edge that samples `start` to the edge that samples `done = 1`):
 
 | Blocks | Formula | `W=8` | `W=32` |
 | :--- | :--- | :---: | :---: |
@@ -57,6 +57,7 @@ ASIC times are register-to-register and include the wrapper flip-flops' clock-to
 - ASIC numbers use one corner (`sky130` HD, TT 25 °C 1.8 V) with no wire parasitics, so they are optimistic.
 - `Fmax` / ASIC timing were measured only for the adders, the pipelined adder and the Dadda multiplier; coverage only for 4 blocks.
 - The Dadda multiplier still forms negative Booth partial products with full-width negation and full sign extension; the cheaper one's-complement + correction-bit scheme is not implemented.
+- `srt_radix4_divider` selects each digit with full-width comparisons and keeps a non-redundant remainder; the fast form (a small table on a few leading bits plus a carry-save remainder) is not implemented, so no speed advantage over the other dividers is claimed.
 
 ## What I Learned
 
