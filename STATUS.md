@@ -4,6 +4,7 @@
 >
 > Also re-run with **Icarus Verilog 13.0** (`bash scripts/run_all.sh`): **19 / 19 PASS**.
 >
+> - **CI:** GitHub Actions `ci` #1 on `main` (`293d36a`, lint and regression only) PASS: [Actions](https://github.com/Duwoang/verilog-datapath-arithmetic/actions/workflows/ci.yml).
 > - **FPGA (Quartus 18.1, Cyclone V `5CSXFC6D6F31C6`):** **19 / 19 PASS**, `0` latches, `0` Critical Warnings; adder/pipeline/multiplier `Fmax`: [results/quartus_map_summary.md](results/quartus_map_summary.md).
 > - **ASIC (Yosys 0.33 + OpenSTA 2.3.1, `sky130_fd_sc_hd` TT, pre-layout):** [results/asic_summary.md](results/asic_summary.md).
 > - **Coverage (Verilator `--coverage-line --coverage-toggle`):** [results/coverage_summary.md](results/coverage_summary.md).
