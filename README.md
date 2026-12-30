@@ -2,7 +2,7 @@
 
 Parameterized Verilog / SystemVerilog RTL for 19 classic arithmetic blocks (adders, multipliers, dividers, leading-count / popcount), each with a self-checking testbench. The focus is on showing that every block is correct, and on comparing architectures with real tools: Quartus on a Cyclone V FPGA and a pre-layout Yosys + OpenSTA flow on the open `sky130` standard-cell library.
 
-Author: **DungHoang**, Electronics & Telecommunications student at HCMUT. Self-study project for digital IC front-end (RTL) design; not a course assignment. Companion projects: [digital-p1-rtl-cpu9](https://github.com/Duwoang/digital-p1-rtl-cpu9) (9-bit CPU), [digital-p2-uart-fifo-ip](https://github.com/Duwoang/digital-p2-uart-fifo-ip) (UART IP, verification), [digital-p3-apb3-timer-pwm](https://github.com/Duwoang/digital-p3-apb3-timer-pwm) (bus peripheral, timing constraints and STA).
+Author: **DungHoang**, Electronics & Telecommunications student at HCMUT. Self-study project for digital IC front-end (RTL) design; not a course assignment. Companion projects: [digital-p1-rtl-cpu9](https://github.com/Duwoang/digital-p1-rtl-cpu9) (9-bit CPU), [digital-p2-uart-fifo-ip](https://github.com/Duwoang/digital-p2-uart-fifo-ip) (UART IP, verification), [digital-p3-apb3-timer-pwm](https://github.com/Duwoang/digital-p3-apb3-timer-pwm) (bus peripheral, timing constraints and STA), [digital-p4-async-fifo-cdc](https://github.com/Duwoang/digital-p4-async-fifo-cdc) (async FIFO, CDC).
 
 ## At a Glance
 
