@@ -28,6 +28,10 @@ Status per block: [STATUS.md](STATUS.md) · bug log: [notes/bugs.md](notes/bugs.
 
 ASIC times are register-to-register and include the wrapper flip-flops' clock-to-Q and setup time. Full tables and conditions: [FPGA](results/quartus_map_summary.md) · [ASIC](results/asic_summary.md) · [coverage](results/coverage_summary.md).
 
+![Brent-Kung and Kogge-Stone prefix trees, W = 8](docs/diagrams/bka_vs_ksa_w8.svg)
+
+![Dadda reduction tree, W = 8](docs/diagrams/dadda_tree_w8.svg)
+
 ## Verification Approach
 
 - Each testbench compares the DUT with a reference computed by plain integer arithmetic, never by re-implementing the RTL algorithm, plus directed corner cases (max/min values, zero, divide by zero).
@@ -74,11 +78,9 @@ ASIC times are register-to-register and include the wrapper flip-flops' clock-to
 - **Sources:** standard computer-arithmetic textbooks and online references.
 - **AI assistance:** AI tools (Claude) were used to review and debug the RTL and testbenches, to write the diagram scripts and to polish the documentation. In v1.1 AI proposed some fixes (independent testbench references, the `+` reference in the Quartus wrapper). In v1.2 AI reviewed the multiplier structure and proposed the ASIC / coverage scripts, the `gen_dadda.py` generator and the pipelined-adder plan. The design choices and the original RTL are the author's; every AI-suggested change was reviewed and kept only after regression, lint and mutation checks.
 
-## Diagrams
+## More Diagrams
 
-- [8-bit Brent-Kung vs Kogge-Stone prefix trees](docs/diagrams/bka_vs_ksa_w8.svg)
 - [Booth radix-2 datapath](docs/diagrams/booth_r2_datapath.svg)
-- [Dadda reduction tree (`W=8`)](docs/diagrams/dadda_tree_w8.svg)
 - [SRT radix-4 digit selection](docs/diagrams/srt_r4_digit_selection.svg)
 - [Leading-count tree](docs/diagrams/lzc_tree_w16.svg)
 - [Sequential `start` → `done` waveforms](docs/diagrams/seq_waveforms.svg)
